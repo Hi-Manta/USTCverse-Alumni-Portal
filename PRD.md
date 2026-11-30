@@ -5,8 +5,7 @@
 | Product | USTCverse, Alumni Portal of the University of Science and Technology Chittagong (USTC) |
 | Version | 0.1 (draft) |
 | Date | 19 November 2026 |
-| Team | [Team name and members] |
-| Course teacher | [Teacher name] |
+| Team | [Md Tashdid Rashid, Zahid AL Noor Himanta, Md Abdullah] |
 | Related files | `design.md`, `design.html`, `sitemap.md` |
 
 ---
