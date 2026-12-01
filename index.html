@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USTCverse · Where USTC connects</title>
+<meta name="description" content="USTCverse — the alumni portal of the University of Science and Technology Chittagong. A focused network where alumni and students connect, guide and refer each other. No reels, no wasted time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-primary-900:#04371B; --c-primary-700:#057A35; --c-primary-500:#069F44; --c-primary-400:#3CB65D; --c-primary-200:#CFE8CF; --c-primary-100:#E8F5E9;
+  --c-accent-600:#057A35; --c-accent-400:#3CB65D; --c-accent-100:#CFE8CF;
+  --c-ink:#101412; --c-ink-muted:#566259; --c-line:#D8E2DA; --c-surface:#fff; --c-bg:#F4F8F4;
+  --c-success:#1E7A4C; --c-warning:#B45309; --c-danger:#B42318;
+  --f-serif:"Source Serif 4",Georgia,"Noto Serif Bengali",serif;
+  --f-sans:"Source Sans 3",system-ui,"Noto Sans Bengali",sans-serif;
+  --r-sm:4px; --r-md:8px; --r-pill:999px;
+  --shadow-pop:0 8px 24px rgba(4,55,27,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--f-sans);font-size:16px;line-height:26px;color:var(--c-ink);background:var(--c-bg)}
+h1,h2,h3{font-family:var(--f-serif);font-weight:600;margin:0}
+h4{margin:0;font-size:18px;line-height:26px}
+a{color:var(--c-primary-700);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid rgba(6,159,68,.55);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:200;border-radius:var(--r-sm)}
+.skip:focus{left:8px}
+.eyebrow{font-size:13px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-primary-700)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-sm);border:1px solid transparent;font:600 16px var(--f-sans);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--c-primary-700);color:#fff}.btn-primary:hover{background:var(--c-primary-900)}
+.btn-accent{background:var(--c-primary-400);color:#0A1A10}.btn-accent:hover{background:#34A453}
+.btn-secondary{background:#fff;color:var(--c-primary-700);border-color:var(--c-primary-700)}.btn-secondary:hover{background:var(--c-primary-100)}
+.btn-ghost{background:transparent;color:var(--c-primary-700)}.btn-ghost:hover{background:var(--c-primary-100)}
+.btn-danger{background:var(--c-danger);color:#fff}.btn-danger:hover{background:#901C12}
+.btn-light{background:#fff;color:var(--c-primary-900)}.btn-light:hover{background:var(--c-primary-200)}
+.btn-outline-light{background:transparent;color:#fff;border-color:#fff}.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.btn-sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn-block{display:flex;width:100%}
+
+/* Tags */
+.tag{display:inline-block;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 10px;border-radius:var(--r-pill);vertical-align:middle}
+.tag-alumni{background:#04371B;color:#fff}
+.tag-student{background:#CFE8CF;color:#064E24}
+.tag-admin{background:#101412;color:#fff}
+.tag-verified{background:var(--c-primary-100);color:var(--c-primary-700)}
+.tag-open{background:#E8F5E9;color:#057A35;border:1px solid #CFE8CF}
+.tag-closed{background:#ECEEF2;color:#4B5563}
+.tag-warn{background:#FFF4E5;color:#B45309;border:1px solid #FDE3B0}
+
+/* Utility bar + header */
+.utility{background:var(--c-primary-900);color:#fff;font-size:14px}
+.utility .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.utility a{color:#fff;text-decoration:none}.utility a:hover{text-decoration:underline}
+.utility .util-right{display:flex;gap:24px;flex-wrap:wrap}
+.site-header{background:#fff;border-bottom:1px solid var(--c-line);position:sticky;top:0;z-index:60}
+.site-header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:inline-flex;align-items:center;font-family:var(--f-sans);font-weight:700;font-size:24px;color:var(--c-primary-900);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo:hover{text-decoration:none}
+.logo .mark{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#069F44,#04371B);display:grid;place-items:center;color:#fff;font-family:var(--f-serif);font-weight:600;font-size:18px;margin-right:10px;flex:none}
+.logo i{font-family:var(--f-serif);font-weight:400;color:var(--c-primary-500);font-style:italic}
+.nav{display:flex;gap:2px;flex:1}
+.nav>li{list-style:none;position:static}
+.nav,.nav ul{margin:0;padding:0}
+.nav-btn{background:none;border:0;font:600 16px var(--f-sans);color:var(--c-ink);padding:24px 12px;cursor:pointer;border-bottom:3px solid transparent;border-top:0;border-left:0;border-right:0}
+.nav-btn:hover,.nav-btn[aria-expanded="true"]{color:var(--c-primary-700);border-bottom-color:var(--c-accent-400)}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--c-line);box-shadow:var(--shadow-pop);z-index:70}
+.mega.open{display:block}
+.mega .wrap{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:32px;padding-top:28px;padding-bottom:28px}
+.mega h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink-muted);margin-bottom:8px;line-height:16px}
+.mega ul{list-style:none}
+.mega li a{display:block;padding:5px 0;text-decoration:none;color:var(--c-ink)}
+.mega li a:hover{color:var(--c-primary-700);text-decoration:underline}
+.mega .feature{background:var(--c-primary-100);border-radius:var(--r-md);padding:20px}
+.mega .feature h3{font-size:20px;line-height:28px;margin:4px 0 8px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-pill);border:0;background:transparent;cursor:pointer;color:var(--c-ink);position:relative}
+.icon-btn:hover{background:var(--c-primary-100)}
+.icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--c-danger);border-radius:50%;border:2px solid #fff}
+.menu-toggle{display:none}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:
+  linear-gradient(180deg,rgba(4,55,27,.45),rgba(4,55,27,.88)),
+  radial-gradient(900px 400px at 80% 20%,#3CB65D66,transparent 60%),
+  linear-gradient(135deg,#069F44,#04371B);
+  min-height:480px;display:flex;align-items:center}
+.hero .wrap{padding-top:64px;padding-bottom:64px;width:100%}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;max-width:760px}
+.hero p{font-size:clamp(17px,2vw,19px);line-height:28px;max-width:640px;margin:20px 0 28px;color:#e8f5e9}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Stats */
+.stats{background:#fff;border-bottom:1px solid var(--c-line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:28px;padding-bottom:28px}
+.stat b{display:block;font:600 clamp(26px,4vw,36px)/44px var(--f-serif);color:var(--c-primary-700);font-variant-numeric:tabular-nums}
+.stat span{color:var(--c-ink-muted);font-size:14px}
+
+/* Sections */
+.band{padding:64px 0}
+.band.white{background:#fff}
+.band.tint{background:var(--c-primary-100)}
+.band.dark{background:var(--c-primary-900);color:#fff}
+.band h2{font-size:clamp(24px,3.5vw,30px);line-height:38px;margin:4px 0 8px}
+.band .lead{font-size:18px;line-height:28px;color:var(--c-ink-muted);max-width:720px;margin:0 0 32px}
+.band.dark .lead{color:#d6ecd9}
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.section-head{margin-bottom:24px}
+.section-head .eyebrow{display:block;margin-bottom:4px}
+
+/* Content card */
+.card{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/9;background:linear-gradient(135deg,#069F44,#04371B);position:relative;display:grid;place-items:center;color:#ffffffaa;font-family:var(--f-serif)}
+.card .img.a2{background:linear-gradient(135deg,#3CB65D,#057A35)}
+.card .img.a3{background:linear-gradient(135deg,#8CCB93,#069F44)}
+.card .img.a4{background:linear-gradient(135deg,#04371B,#057A35)}
+.card .img span{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px;line-height:30px}
+.card h3 a{color:var(--c-ink);text-decoration:none}.card h3 a:hover{color:var(--c-primary-700);text-decoration:underline}
+.card p{margin:0;color:var(--c-ink-muted)}
+.card .more{margin-top:auto;padding-top:8px;font-weight:600;text-decoration:none}
+.card .more:hover{text-decoration:underline}
+.card.plain .body{padding:24px}
+
+/* Steps */
+.steps{display:grid;gap:24px;counter-reset:step}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c-primary-200);color:var(--c-primary-700);display:grid;place-items:center;font:600 20px var(--f-serif)}
+.step h3{font-size:20px;line-height:28px}
+.step p{margin:4px 0 0;color:var(--c-ink-muted)}
+
+/* Event band */
+.event{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.event .poster{aspect-ratio:16/10;border-radius:var(--r-md);background:linear-gradient(135deg,#3CB65D,#04371B);display:grid;place-items:center;color:#fff;font:600 clamp(22px,3vw,28px)/34px var(--f-serif);text-align:center;padding:24px}
+.event .poster small{display:block;font:400 14px var(--f-sans);margin-top:6px;opacity:.85}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--c-ink-muted);font-size:14px;margin:12px 0 20px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* Referral rows */
+.rows{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md)}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--c-line)}
+.row:last-child{border-bottom:0}
+.row h4{line-height:24px}
+.row small{color:var(--c-ink-muted);font-size:14px}
+.row .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* Avatar */
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#04371B;flex:none;font-size:15px}
+.av.s{background:#CFE8CF;color:#064E24}
+.av.lg{width:96px;height:96px;font-size:32px;border:4px solid #fff;box-shadow:0 0 0 1px var(--c-line)}
+
+/* Principle */
+.principle{text-align:center}
+.principle h2{font:600 clamp(30px,6vw,48px)/1.15 var(--f-serif);margin:0 0 12px}
+.principle p{max-width:620px;margin:0 auto;color:#d6ecd9;font-size:18px;line-height:28px}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--c-line);background:#fff;border-radius:var(--r-pill);padding:6px 16px;font-size:15px;text-decoration:none;color:var(--c-ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--c-primary-700);color:var(--c-primary-700);text-decoration:none}
+.chip.on{background:var(--c-primary-700);color:#fff;border-color:var(--c-primary-700)}
+.chip.removable::after{content:"✕";opacity:.5;font-size:12px}
+
+/* Footer */
+footer{background:var(--c-primary-900);color:#d6ecd9;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding:56px 0 32px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:6px 0}
+footer a{color:#d6ecd9;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .brand-blurb{font-family:var(--f-serif);font-size:22px;color:#fff;margin-bottom:8px}
+footer .social{display:flex;gap:14px;margin-top:12px}
+footer .social a{width:36px;height:36px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font-size:13px;font-weight:600}
+footer .social a:hover{background:#ffffff33}
+.legal{border-top:1px solid #ffffff22;padding:20px 0;font-size:13px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.legal a{color:#d6ecd9}
+
+/* Forms */
+label{display:block;font-weight:600;margin-bottom:4px}
+.field{height:44px;width:100%;border:1px solid var(--c-line);border-radius:var(--r-sm);padding:0 12px;font:16px var(--f-sans);background:#fff;color:var(--c-ink)}
+.field:focus{border-color:var(--c-primary-500);outline:3px solid rgba(6,159,68,.18);outline-offset:0}
+textarea.field{height:auto;min-height:120px;padding:12px;resize:vertical;line-height:24px}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566259' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.help{font-size:14px;color:var(--c-ink-muted);margin-top:4px}
+.err{font-size:14px;color:var(--c-danger);margin-top:4px}
+.field[aria-invalid="true"]{border-color:var(--c-danger)}
+.form-grid{display:grid;gap:16px}
+.fieldset{border:0;padding:0;margin:0 0 24px}
+.fieldset legend{font-weight:700;padding:0;margin-bottom:12px;font-size:18px;font-family:var(--f-serif)}
+
+/* Panels */
+.panel{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:24px}
+.panel.tight{padding:16px}
+.row-wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* App screens */
+.app-shell{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:24px;padding:24px;background:var(--c-bg);max-width:1400px;margin:0 auto}
+.appbar{display:flex;align-items:center;gap:12px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--c-line);position:sticky;top:72px;z-index:40}
+.appbar .field{max-width:340px;height:40px;flex:1}
+.appbar .appbar-right{display:flex;gap:6px;align-items:center;margin-left:auto}
+.sidenav{display:flex;flex-direction:column;gap:2px;position:sticky;top:140px}
+.sidenav a{padding:10px 14px;border-radius:var(--r-sm);text-decoration:none;color:var(--c-ink);font-weight:600;display:flex;align-items:center;gap:10px}
+.sidenav a:hover{background:var(--c-primary-100);text-decoration:none}
+.sidenav a.on{background:var(--c-primary-100);color:var(--c-primary-700)}
+.sidenav a .ico{width:18px;text-align:center;opacity:.7}
+.sidenav .grp-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--c-ink-muted);padding:14px 14px 6px;font-weight:700}
+.feed-col{min-width:0}
+.post{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:20px;margin-bottom:16px}
+.post header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.post header b{display:block;line-height:22px;font-size:16px}
+.post header small{color:var(--c-ink-muted);font-size:14px}
+.post p{margin:0}
+.post .actions{display:flex;gap:8px;margin-top:14px;border-top:1px solid var(--c-line);padding-top:10px;flex-wrap:wrap}
+.post .actions .btn{min-height:36px;padding:0 12px;font-size:14px}
+.composer{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:16px;margin-bottom:16px}
+.composer .row-wrap{align-items:stretch}
+.composer .fake{flex:1;border:1px solid var(--c-line);border-radius:var(--r-pill);padding:11px 16px;color:var(--c-ink-muted);cursor:text}
+.composer textarea{width:100%;border:1px solid var(--c-line);border-radius:var(--r-sm);padding:10px 12px;font:16px var(--f-sans);min-height:80px;resize:vertical}
+.end{text-align:center;color:var(--c-ink-muted);padding:18px;font-size:14px}
+.rail .panel{margin-bottom:16px;padding:16px}
+.rail h4{margin-bottom:8px}
+.mini{display:flex;gap:10px;align-items:center;margin:10px 0}
+.mini .av{width:40px;height:40px;font-size:13px}
+.mini b{display:block;line-height:18px;font-size:15px}
+.mini small{display:block;color:var(--c-ink-muted);line-height:16px;font-size:13px}
+.mini .act{margin-left:auto}
+
+/* Profile */
+.profile-cover{height:140px;background:linear-gradient(120deg,#04371B,#069F44);border-radius:var(--r-md)}
+.profile-head{padding:0 24px 20px;margin-top:-56px}
+.profile-head h3{font-size:clamp(22px,3vw,28px);line-height:34px;margin-top:8px}
+.profile-head .meta-line{color:var(--c-ink-muted);font-size:15px;margin-top:4px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--c-line);padding:0 16px;overflow-x:auto}
+.tabs a{padding:12px 14px;text-decoration:none;color:var(--c-ink-muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--c-ink);text-decoration:none}
+.tabs a.on{color:var(--c-primary-700);border-bottom-color:var(--c-accent-400)}
+
+/* Messages */
+.msg-layout{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;background:#fff;min-height:520px}
+.msg-list{border-right:1px solid var(--c-line);overflow-y:auto}
+.msg-list .conv{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--c-line);cursor:pointer;align-items:center}
+.msg-list .conv:hover{background:var(--c-bg)}
+.msg-list .conv.on{background:var(--c-primary-100)}
+.msg-list .conv b{display:block;line-height:18px;font-size:15px}
+.msg-list .conv small{color:var(--c-ink-muted);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-thread{display:flex;flex-direction:column}
+.msg-thread .head{padding:14px 20px;border-bottom:1px solid var(--c-line);display:flex;align-items:center;gap:12px}
+.msg-thread .body{flex:1;padding:20px;overflow-y:auto;background:var(--c-bg);display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:75%;padding:10px 14px;border-radius:var(--r-md);font-size:15px;line-height:22px}
+.bubble.in{background:#fff;border:1px solid var(--c-line);align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.out{background:var(--c-primary-700);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bubble small{display:block;font-size:11px;opacity:.7;margin-top:4px}
+.msg-thread .compose{padding:12px 16px;border-top:1px solid var(--c-line);display:flex;gap:8px;align-items:center}
+.msg-thread .compose .field{flex:1}
+
+/* Admin */
+.admin table{width:100%;border-collapse:collapse;font-size:15px}
+.admin th,.admin td{text-align:left;padding:12px;border-bottom:1px solid var(--c-line);vertical-align:middle}
+.admin th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--c-ink-muted);background:#fafbfc}
+.admin td .row-wrap{gap:6px}
+.admin tr:hover td{background:#fafbfc}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:20px}
+.kpi b{display:block;font:600 32px/38px var(--f-serif);color:var(--c-primary-700)}
+.kpi span{color:var(--c-ink-muted);font-size:14px}
+.kpi .delta{font-size:12px;color:var(--c-success);margin-top:4px;display:block}
+
+/* Page header for inner pages */
+.page-head{background:#fff;border-bottom:1px solid var(--c-line);padding:32px 0}
+.page-head h1{font-size:clamp(28px,4vw,40px);line-height:48px}
+.page-head p{color:var(--c-ink-muted);max-width:720px;margin:8px 0 0;font-size:18px;line-height:28px}
+.breadcrumb{font-size:13px;color:var(--c-ink-muted);margin-bottom:8px}
+.breadcrumb a{color:var(--c-ink-muted)}
+.breadcrumb a:hover{color:var(--c-primary-700)}
+
+/* Toast / banner / empty */
+.banner{border-left:4px solid var(--c-warning);background:#FFF4E5;padding:12px 16px;border-radius:var(--r-sm);margin-bottom:16px}
+.banner.success{border-left-color:var(--c-success);background:#E8F5E9}
+.banner.info{border-left-color:var(--c-primary-700);background:var(--c-primary-100)}
+.banner.danger{border-left-color:var(--c-danger);background:#FDECEA}
+.banner b{display:block;margin-bottom:2px}
+.banner p{margin:0;color:var(--c-ink)}
+.empty{text-align:center;padding:40px;border:1px dashed var(--c-line);border-radius:var(--r-md);background:#fff}
+.empty b{display:block;margin-bottom:6px}
+.empty p{margin:4px 0 16px;color:var(--c-ink-muted)}
+.toast-host{position:fixed;bottom:24px;left:24px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{display:inline-flex;gap:10px;align-items:center;background:var(--c-primary-900);color:#fff;border-radius:var(--r-sm);padding:12px 16px;box-shadow:var(--shadow-pop);font-size:15px;animation:slideup .2s ease-out}
+@keyframes slideup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Demo banner */
+.demo-bar{background:#FFF4E5;border-bottom:1px solid #FDE3B0;font-size:14px;color:#7a3a06}
+.demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 24px;flex-wrap:wrap;text-align:center}
+.demo-bar a{font-weight:700;color:#7a3a06;text-decoration:underline}
+
+/* Article body */
+.article{max-width:720px;margin:0 auto}
+.article h2{font-size:26px;line-height:34px;margin:32px 0 12px}
+.article h3{font-size:20px;line-height:28px;margin:24px 0 8px}
+.article p{margin:0 0 16px}
+.article ul,.article ol{margin:0 0 16px;padding-left:24px}
+.article li{margin:6px 0}
+.prose{max-width:720px}
+.prose p{margin:0 0 16px}
+
+/* Misc */
+.divider{height:1px;background:var(--c-line);margin:24px 0}
+.muted{color:var(--c-ink-muted)}
+.center{text-align:center}
+.mt-0{margin-top:0}.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}
+.mb-0{margin-bottom:0}.mb-16{margin-bottom:16px}
+.flex{display:flex}.flex-between{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.gap-8{gap:8px}.gap-16{gap:16px}
+.hide-sm{display:initial}
+
+/* Responsive */
+@media (max-width:1100px){
+  .app-shell{grid-template-columns:200px minmax(0,1fr)}
+  .app-shell .rail{display:none}
+  .mega .wrap{grid-template-columns:repeat(2,1fr)}
+  .mega .feature{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .event,.g2,.msg-layout{grid-template-columns:1fr}
+  .msg-list{border-right:0;border-bottom:1px solid var(--c-line);max-height:240px}
+  footer .cols{grid-template-columns:repeat(2,1fr)}
+  .nav,.header-actions .btn{display:none}
+  .header-actions .icon-btn:not(.menu-toggle){display:none}
+  .menu-toggle{display:grid}
+  .app-shell{grid-template-columns:1fr;padding:16px}
+  .app-shell .sidenav{flex-direction:row;overflow-x:auto;position:static;top:auto;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-md);padding:8px;margin-bottom:16px;min-width:0;max-width:100%}
+  .app-shell .sidenav a{white-space:nowrap;flex:none}
+  .app-shell .sidenav .grp-label{display:none}
+  .app-shell .feed-col{min-width:0}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .appbar{top:0}
+  .site-header{position:sticky}
+  .hide-sm{display:none}
+}
+@media (max-width:640px){
+  .hero{min-height:0}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .band{padding:40px 0}
+  .row{grid-template-columns:48px 1fr}
+  .row .btn{grid-column:1/-1;margin-top:8px}
+  footer .cols{grid-template-columns:1fr}
+  .utility .wrap{justify-content:center;text-align:center}
+  .kpis{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .legal{justify-content:center;text-align:center}
+}
+
+/* Mobile drawer */
+.drawer{position:fixed;inset:0;z-index:120;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(4,55,27,.5)}
+.drawer .panel-drawer{position:absolute;right:0;top:0;bottom:0;width:min(360px,90vw);background:#fff;overflow-y:auto;padding:24px;box-shadow:var(--shadow-pop)}
+.drawer h3{margin-bottom:12px}
+.drawer .grp{margin-bottom:16px}
+.drawer .grp summary{font-weight:700;padding:10px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.drawer .grp summary::after{content:"▾";color:var(--c-ink-muted)}
+.drawer .grp[open] summary::after{transform:rotate(180deg)}
+.drawer .grp ul{list-style:none;margin:0;padding:0 0 8px}
+.drawer .grp li a{display:block;padding:8px 0;color:var(--c-ink)}
+.drawer .actions{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+<main id="main"></main>
+<script>
+"use strict";
+/* === USTCverse single-file prototype ===
+   Hash-based router. Views render into #main.
+   State: signedIn (bool), role ('student'|'alumni'|'admin'), route (string).
+*/
+const U = {
+  signedIn: false,
+  role: null, // 'student' | 'alumni' | 'admin'
+  route: '#/',
+  toasts: [],
+  // demo data
+  people: [
+    {u:'nusrat-a',n:'Nusrat A.',role:'alumni',batch:28,dept:'CSE',loc:'Toronto, Canada',headline:'Software Engineer at Northbeam',verified:true,mentor:true,refer:true,skills:['Python','SQL','System design','Interview prep'],about:'Backend engineer helping juniors with careers, interviews and studying abroad.'},
+    {u:'karim-h',n:'Karim H.',role:'alumni',batch:25,dept:'EEE',loc:'Chattogram, Bangladesh',headline:'Network Engineer at BTCL',verified:true,mentor:false,refer:true,skills:['Networking','CCNA','Fiber','Linux'],about:'Network operations lead, happy to refer EEE juniors for infrastructure roles.'},
+    {u:'sadia-r',n:'Sadia R.',role:'alumni',batch:30,dept:'CSE',loc:'Dhaka, Bangladesh',headline:'Data Analyst at ShopUp',verified:true,mentor:true,refer:false,skills:['SQL','Python','Tableau','Statistics'],about:'Analytics and BI. Mentor for women in data.'},
+    {u:'rafi-k',n:'Rafi K.',role:'student',batch:41,dept:'CSE',loc:'Chattogram, Bangladesh',headline:'7th-semester CSE student',verified:true,skills:['Java','Spring','DSA'],about:'Looking for a backend internship and research guidance.',looking:'Internship'},
+    {u:'tania-m',n:'Tania M.',role:'student',batch:42,dept:'BBA',loc:'Chattogram, Bangladesh',headline:'5th-semester BBA student',verified:true,skills:['Marketing','Excel','Research'],about:'Marketing and brand internships.',looking:'Internship'},
+    {u:'mahmud-a',n:'Admin Mahmud',role:'admin',batch:20,dept:'CSE',loc:'Chattogram, Bangladesh',headline:'Alumni Association volunteer',verified:true,skills:[],about:'Verification queue and moderation.'}
+  ],
+  referrals: [
+    {id:1,title:'Junior Software Engineer',company:'Northbeam',loc:'Dhaka',type:'Full time',dept:'CSE',by:'nusrat-a',status:'open',posted:'2 days ago',deadline:'15 Dec 2026',remote:false},
+    {id:2,title:'Network Engineer Intern',company:'BTCL',loc:'Chattogram',type:'Internship',dept:'EEE',by:'karim-h',status:'open',posted:'5 days ago',deadline:'30 Dec 2026',remote:false},
+    {id:3,title:'Data Analyst',company:'ShopUp',loc:'Remote',type:'Full time',dept:'CSE',by:'sadia-r',status:'closed',posted:'2 weeks ago',deadline:'Closed',remote:true},
+    {id:4,title:'Mobile Dev (Flutter)',company:'Pathao',loc:'Dhaka',type:'Full time',dept:'CSE',by:'nusrat-a',status:'open',posted:'1 day ago',deadline:'10 Jan 2027',remote:false},
+    {id:5,title:'DevOps Intern',company:'CloudKitchen',loc:'Remote',type:'Internship',dept:'CSE',by:'sadia-r',status:'open',posted:'3 days ago',deadline:'5 Jan 2027',remote:true}
+  ],
+  questions: [
+    {id:1,topic:'Career',body:'How did you break into a software role abroad after USTC?',by:'rafi-k',answered:true,answers:[{by:'nusrat-a',body:'Build one solid end-to-end project and be ready to explain every choice. Apply to mid-size companies first; they sponsor more often.',helpful:true}],vis:'public'},
+    {id:2,topic:'Interview',body:'What kind of system design questions come up for a 1 YoE backend role?',by:'tania-m',answered:false,answers:[],vis:'public'},
+    {id:3,topic:'Higher study',body:'Is a CS master\'s worth it if I already have a SDE offer?',by:'rafi-k',answered:true,answers:[{by:'nusrat-a',body:'Only if your target role needs research depth (ML, systems, security). Otherwise, 2 years of work beats 2 years of school.',helpful:true}],vis:'public'},
+    {id:4,topic:'Abroad',body:'Tips for the Canadian PR path after graduation?',by:'tania-m',answered:false,answers:[],vis:'public'}
+  ],
+  posts: [
+    {id:1,by:'nusrat-a',time:'2 h ago',body:'Tip for juniors preparing for first interviews: build one project end to end and be ready to explain every design choice. Ask me anything below.',topic:'Tip'},
+    {id:2,by:'rafi-k',time:'5 h ago',body:'Looking for advice on choosing between a backend internship and a research assistant role. Any seniors who faced this?',topic:'Update'},
+    {id:3,by:'sadia-r',time:'1 d ago',body:'Just opened a referral for a Data Analyst role. CSE and EEE juniors welcome. Link in the referrals board.',topic:'Opportunity'}
+  ],
+  notifications: [
+    {t:'Connection accepted',b:'Karim H. accepted your connection request.',time:'1 h ago',kind:'connection'},
+    {t:'Referral status',b:'Your application for Junior Software Engineer moved to Under review.',time:'3 h ago',kind:'referral'},
+    {t:'New message',b:'Nusrat A. sent you a message.',time:'Yesterday',kind:'message'},
+    {t:'Guidance answer',b:'Your question got an alumni answer.',time:'2 d ago',kind:'guidance'}
+  ],
+  verifications: [
+    {name:'Rafi K.',role:'student',batch:41,dept:'CSE',proof:'Student ID',when:'Today'},
+    {name:'Tania M.',role:'student',batch:42,dept:'BBA',proof:'USTC email',when:'Today'},
+    {name:'Arif S.',role:'alumni',batch:27,dept:'EEE',proof:'Transcript',when:'Yesterday'},
+    {name:'Lamia H.',role:'alumni',batch:24,dept:'CSE',proof:'Graduation doc',when:'2 days ago'}
+  ],
+  flagged:[
+    {type:'Post',by:'Anon',reason:'Promotional link to unrelated product',when:'Today'},
+    {type:'Comment',by:'Anon',reason:'Off-topic in a guidance thread',when:'Yesterday'}
+  ],
+  // ===== Phase 2 data =====
+  events:[
+    {slug:'annual-reunion',kind:'Reunion',title:'Annual Alumni Reunion',date:'2026-12-26',time:'5:00 PM BST',loc:'USTC campus, Chattogram',host:'Alumni Association',capacity:300,rsvp:212,desc:'The biggest USTCverse gathering of the year. Meet batchmates, hear from guest speakers, and reconnect with current students over tea and talks. Dress: smart casual.',agenda:['4:30 PM — Tea and registration','5:00 PM — Welcome from the Association president','5:30 PM — Spotlight talks from alumni across batches','6:30 PM — Batch photo and networking dinner']},
+    {slug:'software-abroad',kind:'Career talk',title:'From USTC to a software job abroad',date:'2026-12-12',time:'5:00 PM BST',loc:'Online (Zoom)',host:'Nusrat A.',capacity:100,rsvp:64,desc:'A CSE alumna walks through her path from USTC to a backend role in Toronto: what she built, how she applied, and what she would do differently.',agenda:['5:00 PM — Talk (25 min)','5:25 PM — Live Q&A','5:45 PM — CV clinic sign-up']},
+    {slug:'cse-showcase',kind:'Student event',title:'CSE project showcase',date:'2026-12-20',time:'10:00 AM BST',loc:'CSE Department, USTC',host:'CSE Society',capacity:150,rsvp:88,desc:'Final-year students present capstone projects. Alumni judges give feedback and the top three get a mentorship fast-track.',agenda:['10:00 AM — Opening','10:30 AM — Project demos','12:30 PM — Lunch and awards']},
+    {slug:'convocation-2027',kind:'University',title:'Convocation 2027',date:'2027-02-15',time:'10:00 AM BST',loc:'USTC Auditorium',host:'USTC',capacity:500,rsvp:0,desc:'The university convocation ceremony. Alumni are invited to attend and meet the newest graduates.',agenda:['10:00 AM — Academic procession','11:00 AM — Degrees conferred','1:00 PM — Reception']}
+  ],
+  stories:[
+    {slug:'chattogram-to-toronto',kind:'Spotlight',title:'From Chattogram to Toronto',author:'nusrat-a',date:'2026-11-10',img:'a2',excerpt:'A CSE graduate on building a backend career abroad, and what she tells juniors starting the same journey.',body:['I left USTC in 2018 with one solid project and a lot of uncertainty. The first thing I learned is that abroad hiring is less about credentials and more about evidence — what you have shipped and how clearly you can explain it.','My first backend job came from a small URL-shortener project I built end to end: a queue, a cache, and a rate limiter. I could explain every choice, and that mattered more than the stack on my CV.','To juniors reading this: do not collect ten half-finished tutorials. Build one thing you are proud of, then apply to mid-size companies first. They sponsor more often, and they care about your ability to learn.','USTCverse exists for exactly this — to put you one message away from someone who walked your path. Use it.']},
+    {slug:'mentorship-launch',kind:'News',title:'New mentorship programme launches',author:'mahmud-a',date:'2026-11-05',img:'',excerpt:'Structured matching between students and alumni, with capacity and topic tags.',body:['This term we are launching a structured mentorship programme. Alumni list the topics they can help with and their monthly capacity; students send a focused request through the app.','Mentorship is capped on purpose. A good mentor takes two to three students, not thirty. This keeps every session useful and protects alumni time.','The first cohort opens with twelve alumni across CSE, EEE and BBA. We will publish stats each term so the community can see the impact.']},
+    {slug:'november-newsletter',kind:'Newsletter',title:'November 2026 newsletter',author:'mahmud-a',date:'2026-11-30',img:'',excerpt:'Reunion season, a referral roundup, and a welcome to new verified members.',body:['This month: reunion registration is open, the referral board crossed ninety openings, and we welcomed forty new verified members.','Spotlight: Nusrat A. on building a career abroad — read the full story.','Referral roundup: five open roles this month across software, networking and data.','Next month: convocation prep and a CSE project showcase.']}
+  ],
+  notes:[
+    {batch:28,author:'nusrat-a',text:'Now based in Toronto. Happy to host a coffee chat for CSE juniors visiting Canada.',when:'Nov 2026'},
+    {batch:25,author:'karim-h',text:'Promoted to Network Operations Lead at BTCL. Open to EEE intern referrals.',when:'Nov 2026'},
+    {batch:30,author:'sadia-r',text:'Speaking at the Dhaka Data meetup in January. Tickets in my profile.',when:'Nov 2026'},
+    {batch:41,author:'rafi-k',text:'Started a backend study group on campus. DM me to join.',when:'Nov 2026'}
+  ],
+  groups:{
+    batches:[
+      {slug:'batch-28',label:'Batch 28',dept:'Mixed',members:84,lead:'nusrat-a',desc:'CSE, EEE and BBA graduates of batch 28.'},
+      {slug:'batch-25',label:'Batch 25',dept:'Mixed',members:67,lead:'karim-h',desc:'Graduates of batch 25 across all departments.'},
+      {slug:'batch-30',label:'Batch 30',dept:'Mixed',members:102,lead:'sadia-r',desc:'Graduates of batch 30.'},
+      {slug:'batch-41',label:'Batch 41 (current students)',dept:'Mixed',members:55,lead:'rafi-k',desc:'Current 7th-semester students across departments.'}
+    ],
+    departments:[
+      {slug:'cse',label:'CSE Department',members:412,lead:'nusrat-a',desc:'Computer Science and Engineering — alumni and students.'},
+      {slug:'eee',label:'EEE Department',members:318,lead:'karim-h',desc:'Electrical and Electronic Engineering.'},
+      {slug:'bba',label:'BBA Department',members:276,lead:'sadia-r',desc:'Bachelor of Business Administration.'},
+      {slug:'civil',label:'Civil Engineering',members:188,lead:null,desc:'Civil Engineering alumni and students.'}
+    ],
+    regions:[
+      {slug:'dhaka',label:'Dhaka',members:340,lead:null,desc:'Members living and working in Dhaka.'},
+      {slug:'chattogram',label:'Chattogram',members:520,lead:null,desc:'Members in Chattogram and the USTC campus area.'},
+      {slug:'canada',label:'Canada',members:46,lead:'nusrat-a',desc:'Alumni across Toronto, Vancouver and Montreal.'},
+      {slug:'japan',label:'Japan',members:38,lead:null,desc:'Alumni working in Japan.'}
+    ],
+    interests:[
+      {slug:'entrepreneurs',label:'Entrepreneurs',members:74,lead:null,desc:'Founders and people building startups.'},
+      {slug:'higher-study',label:'Higher study',members:120,lead:null,desc:'Members preparing for or pursuing master\'s and PhDs.'},
+      {slug:'open-source',label:'Open source',members:52,lead:null,desc:'Contributors to open-source projects.'},
+      {slug:'women-in-tech',label:'Women in tech',members:64,lead:'sadia-r',desc:'Women in engineering, data and product.'}
+    ]
+  },
+  mentors:[
+    {u:'nusrat-a',topics:['Backend careers','Interview prep','Studying abroad (Canada)'],capacity:3,taken:2,dept:'CSE'},
+    {u:'sadia-r',topics:['Data analytics','BI','Women in data'],capacity:2,taken:1,dept:'CSE'},
+    {u:'karim-h',topics:['Networking','CCNA','Infrastructure careers'],capacity:2,taken:0,dept:'EEE'}
+  ],
+  resources:[
+    {cat:'CV',title:'CV template for fresh graduates',by:'nusrat-a',type:'Template',min:'5 min'},
+    {cat:'CV',title:'One-page CV checklist',by:'sadia-r',type:'Checklist',min:'3 min'},
+    {cat:'Interview',title:'Backend system design — the 5 questions to expect',by:'nusrat-a',type:'Guide',min:'12 min'},
+    {cat:'Interview',title:'Mock interview: 30 common questions',by:'mahmud-a',type:'Guide',min:'20 min'},
+    {cat:'Study abroad',title:'Canada PR path after graduation',by:'nusrat-a',type:'Guide',min:'15 min'},
+    {cat:'Study abroad',title:'Statement of purpose do\'s and don\'ts',by:'sadia-r',type:'Guide',min:'10 min'},
+    {cat:'Projects',title:'Build a URL shortener end to end',by:'nusrat-a',type:'Walkthrough',min:'40 min'}
+  ],
+  volunteer:[
+    {role:'Event volunteer',desc:'Help run reunions and career talks on campus.',commit:'2 events per term',open:3},
+    {role:'Verification helper',desc:'Review proof documents in the admin queue.',commit:'1 hour per week',open:2},
+    {role:'Moderator',desc:'Triage flagged posts and reports.',commit:'2 hours per week',open:2},
+    {role:'Group leader',desc:'Run a batch, department or regional group.',commit:'Ongoing',open:4}
+  ]
+};
+</script>
+<script>
+/* ===== Shared chrome: header, mega-menu, footer, app shell ===== */
+
+function person(u){ return U.people.find(p=>p.u===u) || U.people[0]; }
+function initials(n){ return n.split(' ').map(s=>s[0]).slice(0,2).join(''); }
+function roleTag(role){ return '<span class="tag tag-'+role+'">'+cap(role)+'</span>'; }
+function verifiedTag(){ return '<span class="tag tag-verified">✓ Verified</span>'; }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function logo(){
+  return '<a class="logo" href="#/" aria-label="USTCverse home"><span class="mark" aria-hidden="true">U</span>USTC<i>verse</i></a>';
+}
+
+function megaMenus(){
+  return `
+    <div class="mega" id="m-events" role="region" aria-label="Events"><div class="wrap">
+      <div><h4>Events</h4><ul><li><a href="#/events">All events</a></li><li><a href="#/events/annual-reunion">Reunions</a></li><li><a href="#/events/software-abroad">Career events</a></li><li><a href="#/events/cse-showcase">Student events</a></li></ul></div>
+      <div><h4>University</h4><ul><li><a href="#/events/convocation-2027">USTC events</a></li><li><a href="#/events/convocation-2027">Convocation</a></li></ul></div>
+      <div><h4>Host</h4><ul><li><a href="#/about">Propose an event</a></li><li><a href="#/about">Event guidelines</a></li></ul></div>
+      <div class="feature"><span class="eyebrow">Featured</span><h3>Batch reunion season</h3><a href="#/events/annual-reunion">See upcoming reunions →</a></div>
+    </div></div>`;
+}
+
+function publicHeader(){
+  const right = U.signedIn
+    ? `<a class="btn btn-secondary btn-sm" href="#/app">Open app</a>
+       <a class="btn btn-ghost btn-sm" href="#" onclick="U.signOut();return false;">Sign out</a>`
+    : `<a class="btn btn-ghost btn-sm" href="#/login">Log in</a>
+       <a class="btn btn-accent btn-sm" href="#/join">Join USTCverse</a>`;
+  return `
+  <div class="utility"><div class="wrap">
+    <span class="hide-sm">University of Science and Technology Chittagong</span>
+    <span class="util-right">
+      <a href="#/directory">Alumni Directory</a>
+      <a href="#/referrals">Jobs and Referrals</a>
+      ${U.signedIn ? '<a href="#/app">My app</a>' : '<a href="#/login">Log in</a>'}
+    </span>
+  </div></div>
+  <header class="site-header">
+    <div class="wrap">
+      ${logo()}
+      <ul class="nav" id="nav">
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-events">Events</button></li>
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-careers">Careers</button></li>
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-community">Community</button></li>
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-stories">Stories</button></li>
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-give">Give Back</button></li>
+        <li><button class="nav-btn" aria-expanded="false" aria-controls="m-about">About</button></li>
+      </ul>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Search" onclick="U.toast('Search opens the member directory')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        ${right}
+        <button class="icon-btn menu-toggle" aria-label="Open menu" onclick="U.openDrawer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    ${megaMenus()}
+    <div class="mega" id="m-careers" role="region" aria-label="Careers"><div class="wrap">
+      <div><h4>Opportunities</h4><ul><li><a href="#/referrals">Referral board</a></li><li><a href="#/referrals">Post a vacancy</a></li><li><a href="#/careers/mentorship">Mentorship</a></li></ul></div>
+      <div><h4>Guidance</h4><ul><li><a href="#/guidance">Ask a question</a></li><li><a href="#/guidance">Browse answers</a></li><li><a href="#/careers/resources">Resources</a></li></ul></div>
+      <div><h4>Network</h4><ul><li><a href="#/directory">Alumni Directory</a></li><li><a href="#/directory">Find by company</a></li></ul></div>
+      <div class="feature"><span class="eyebrow">New</span><h3>Ask a senior</h3><a href="#/guidance">Get real guidance →</a></div>
+    </div></div>
+    <div class="mega" id="m-community" role="region" aria-label="Community"><div class="wrap">
+      <div><h4>Groups</h4><ul><li><a href="#/community/batches">By batch</a></li><li><a href="#/community/departments">By department</a></li><li><a href="#/community/regions">By region</a></li><li><a href="#/community/interests">By interest</a></li></ul></div>
+      <div><h4>People</h4><ul><li><a href="#/directory">Alumni Directory</a></li><li><a href="#/directory">Young alumni</a></li><li><a href="#/directory">Students</a></li></ul></div>
+      <div><h4>Leaders</h4><ul><li><a href="#/give-back/volunteer">Group leader resources</a></li></ul></div>
+      <div class="feature"><span class="eyebrow">Find your people</span><h3>Join your batch group</h3><a href="#/community/batches">Browse groups →</a></div>
+    </div></div>
+    <div class="mega" id="m-stories" role="region" aria-label="Stories"><div class="wrap">
+      <div><h4>Read</h4><ul><li><a href="#/stories/spotlights">Spotlights</a></li><li><a href="#/stories/news">News</a></li><li><a href="#/stories/newsletter">Newsletter</a></li><li><a href="#/stories/alumni-notes">Alumni notes</a></li></ul></div>
+      <div></div><div></div>
+      <div class="feature"><span class="eyebrow">Spotlight</span><h3>From Chattogram to the world</h3><a href="#/stories/chattogram-to-toronto">Read the story →</a></div>
+    </div></div>
+    <div class="mega" id="m-give" role="region" aria-label="Give Back"><div class="wrap">
+      <div><h4>Volunteer</h4><ul><li><a href="#/give-back/volunteer">Volunteer</a></li><li><a href="#/give-back/mentor">Become a mentor</a></li><li><a href="#/referrals">Share a vacancy</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#/give-back/donate">Scholarships and fund</a></li></ul></div><div></div>
+      <div class="feature"><span class="eyebrow">Give back</span><h3>One referral can change a path</h3><a href="#/referrals">Share a vacancy →</a></div>
+    </div></div>
+    <div class="mega" id="m-about" role="region" aria-label="About"><div class="wrap">
+      <div><h4>USTCverse</h4><ul><li><a href="#/about">Our principle</a></li><li><a href="#/about">How it works</a></li><li><a href="#/about">Team</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#/about">Contact</a></li><li><a href="#/about">FAQ</a></li><li><a href="#/about">Report a problem</a></li></ul></div><div></div>
+      <div class="feature"><span class="eyebrow">Our principle</span><h3>No reels. No wasted time.</h3><a href="#/about">Read more →</a></div>
+    </div></div>
+  </header>`;
+}
+
+function footer(){
+  return `
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div class="brand-blurb">USTC<i style="font-family:var(--f-serif);font-style:italic;color:var(--c-primary-400)">verse</i></div>
+          <p style="margin:0 0 8px">Where USTC connects.</p>
+          <p style="margin:0">University of Science and Technology Chittagong<br>Chattogram, Bangladesh</p>
+          <div class="social" aria-label="Social links">
+            <a href="#" aria-label="Facebook" onclick="U.toast('Social link is a placeholder');return false;">f</a>
+            <a href="#" aria-label="LinkedIn" onclick="U.toast('Social link is a placeholder');return false;">in</a>
+            <a href="#" aria-label="YouTube" onclick="U.toast('Social link is a placeholder');return false;">▶</a>
+          </div>
+        </div>
+        <div><h4>USTCverse</h4><ul><li><a href="#/about">About</a></li><li><a href="#/about">Our principle</a></li><li><a href="#/about">How it works</a></li><li><a href="#/about">Team</a></li></ul></div>
+        <div><h4>Members</h4><ul><li><a href="#/join">Join</a></li><li><a href="#/login">Log in</a></li><li><a href="#/directory">Alumni Directory</a></li><li><a href="#/referrals">Referral board</a></li></ul></div>
+        <div><h4>Community</h4><ul><li><a href="#/events">Events</a></li><li><a href="#/directory">Groups</a></li><li><a href="#/stories">Stories</a></li><li><a href="#/give-back">Give Back</a></li></ul></div>
+        <div><h4>Help</h4><ul><li><a href="#/about">Contact</a></li><li><a href="#/about">FAQ</a></li><li><a href="#/about">Report a problem</a></li><li><a href="#/about">Update my info</a></li></ul></div>
+      </div>
+      <div class="legal"><span>© ${new Date().getFullYear()} USTC. All rights reserved.</span><span><a href="#/legal/privacy">Privacy</a> · <a href="#/legal/terms">Terms</a> · <a href="#/legal/code-of-conduct">Code of conduct</a> · <a href="#/legal/accessibility">Accessibility</a></span></div>
+    </div>
+  </footer>`;
+}
+
+function drawer(){
+  return `
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="scrim" onclick="U.closeDrawer()"></div>
+    <div class="panel-drawer" role="dialog" aria-label="Menu">
+      ${logo()}
+      <div class="actions">
+        ${U.signedIn
+          ? '<a class="btn btn-primary btn-block" href="#/app">Open app</a><a class="btn btn-secondary btn-block" href="#" onclick="U.signOut();return false;">Sign out</a>'
+          : '<a class="btn btn-accent btn-block" href="#/join">Join USTCverse</a><a class="btn btn-secondary btn-block" href="#/login">Log in</a>'}
+      </div>
+      <details class="grp" open><summary>Events</summary><ul><li><a href="#/events">All events</a></li><li><a href="#/events">Reunions</a></li><li><a href="#/events">Career events</a></li></ul></details>
+      <details class="grp"><summary>Careers</summary><ul><li><a href="#/referrals">Referral board</a></li><li><a href="#/guidance">Guidance Q&amp;A</a></li><li><a href="#/directory">Alumni Directory</a></li></ul></details>
+      <details class="grp"><summary>Community</summary><ul><li><a href="#/directory">Groups</a></li><li><a href="#/directory">People</a></li></ul></details>
+      <details class="grp"><summary>Stories</summary><ul><li><a href="#/stories">Spotlights</a></li><li><a href="#/stories">Newsletter</a></li></ul></details>
+      <details class="grp"><summary>About</summary><ul><li><a href="#/about">Our principle</a></li><li><a href="#/about">How it works</a></li><li><a href="#/about">Team</a></li><li><a href="#/about">Contact</a></li></ul></details>
+    </div>
+  </div>`;
+}
+
+function demoBar(){
+  return `
+  <div class="demo-bar" role="status">
+    <div class="wrap">
+      <span>Demo prototype · USTCverse v0.1</span>
+      <span class="hide-sm">·</span>
+      <span>${U.signedIn ? 'Signed in as <b>'+cap(U.role)+'</b>' : 'Viewing as a visitor'}</span>
+      <span class="hide-sm">·</span>
+      <span>${U.signedIn
+        ? '<a href="#" onclick="U.signOut();return false;">Sign out</a> · <a href="#/admin" onclick="U.signIn(\'admin\');return false;">Switch to admin</a>'
+        : 'Try: <a href="#" onclick="U.signIn(\'student\');return false;">Student</a> · <a href="#" onclick="U.signIn(\'alumni\');return false;">Alumni</a> · <a href="#" onclick="U.signIn(\'admin\');return false;">Admin</a>'}</span>
+    </div>
+  </div>`;
+}
+
+/* Page shell for public pages */
+function publicPage(body, {bare=false}={}){
+  return demoBar() + publicHeader() + body + footer() + drawer();
+}
+
+/* App shell for signed-in pages */
+function appShell(active, content, {rightRail=true}={}){
+  const me = U.signedIn ? person(U.role==='admin'?'mahmud-a':(U.role==='alumni'?'nusrat-a':'rafi-k')) : person('rafi-k');
+  const rail = rightRail ? `
+    <aside class="rail" aria-label="Suggestions">
+      <div class="panel tight"><h4>People you may know</h4>
+        ${U.people.filter(p=>p.role==='alumni').slice(0,2).map(p=>miniPerson(p)).join('')}
+        <a href="#/app/network"><b>See all →</b></a>
+      </div>
+      <div class="panel tight"><h4>Open referrals</h4>
+        ${U.referrals.filter(r=>r.status==='open').slice(0,2).map(r=>'<p style="margin:0 0 6px;font-weight:600">'+esc(r.title)+'</p><p style="margin:0 0 10px;color:var(--c-ink-muted);font-size:14px">'+esc(r.loc)+' · '+esc(r.type)+'</p>').join('')}
+        <a href="#/app/referrals"><b>View board →</b></a>
+      </div>
+      <div class="panel tight"><h4>Daily tip</h4><p style="margin:0;color:var(--c-ink-muted);font-size:14px">Message with a clear, specific question. Seniors reply faster.</p></div>
+    </aside>` : '';
+  const navItems = [
+    ['Home feed','#/app','🏠'],
+    ['My network','#/app/network','👥'],
+    ['Referrals','#/app/referrals','💼'],
+    ['Guidance','#/app/guidance','💬'],
+    ['Messages','#/app/messages','✉️'],
+    ['Notifications','#/app/notifications','🔔'],
+    ['Profile','#/app/people/'+me.u,'👤']
+  ];
+  const adminNav = U.role==='admin' ? '<div class="grp-label">Admin</div><a href="#/admin" class="'+(active==='admin'?'on':'')+'"><span class="ico">🛡️</span>Console</a><a href="#/admin/verification" class="'+(active==='verification'?'on':'')+'"><span class="ico">✓</span>Verification</a><a href="#/admin/moderation" class="'+(active==='moderation'?'on':'')+'"><span class="ico">⚑</span>Moderation</a>' : '';
+  return demoBar() + publicHeader() + `
+    <div class="appbar">
+      <input class="field" placeholder="Search people, posts, jobs" aria-label="Search" onkeydown="if(event.key==='Enter'){location.hash='#/app/search';}">
+      <div class="appbar-right">
+        <button class="icon-btn" aria-label="Notifications" onclick="location.hash='#/app/notifications'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+        <button class="icon-btn" aria-label="Messages" onclick="location.hash='#/app/messages'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H7l-3 3z"/></svg></button>
+        <a href="#/app/people/${me.u}" class="av s" style="width:40px;height:40px;font-size:14px;text-decoration:none" aria-label="My profile">${initials(me.n)}</a>
+      </div>
+    </div>
+    <div class="app-shell">
+      <nav class="sidenav" aria-label="App">
+        ${navItems.map(([l,h,i])=>`<a href="${h}" class="${(active===h.split('#/app/')[1]||(active==='feed'&&h==='#/app'))?'on':''}"><span class="ico">${i}</span>${l}</a>`).join('')}
+        <div class="grp-label">Account</div>
+        <a href="#/app/settings" class="${active==='settings'?'on':''}"><span class="ico">⚙️</span>Settings</a>
+        ${adminNav}
+      </nav>
+      <section class="feed-col">
+        ${content}
+      </section>
+      ${rail}
+    </div>` + footer() + drawer();
+}
+
+function miniPerson(p){
+  return `<div class="mini"><div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div><div><b>${esc(p.n)} ${roleTag(p.role)}</b><small>${esc(p.headline)}</small></div><a class="btn btn-ghost btn-sm" href="#/app/people/${p.u}">View</a></div>`;
+}
+
+/* ===== HOME (public homepage) ===== */
+function viewHome(){
+  return publicPage(`
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--c-accent-400)">University of Science and Technology Chittagong</div>
+      <h1 id="hero-h" style="margin-top:8px">Welcome Home, USTC Alumni</h1>
+      <p>One focused place where alumni and juniors connect, guide and refer each other. Join graduates and students from every batch — no reels, no wasted time.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href="#/join">Join USTCverse</a>
+        <a class="btn btn-outline-light" href="#/directory">Find an alumnus</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Community numbers"><div class="wrap">
+    <div class="stat"><b>1,240</b><span>Verified alumni</span></div>
+    <div class="stat"><b>3,180</b><span>Students</span></div>
+    <div class="stat"><b>96</b><span>Referrals made</span></div>
+    <div class="stat"><b>14</b><span>Countries</span></div>
+  </div></section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Stories</span><h2>From the USTC community</h2><p class="lead">Spotlights, news and notes from across batches.</p></div>
+      <div class="grid g3">
+        <article class="card"><div class="img"><span>Photo</span></div><div class="body"><span class="eyebrow">Spotlight</span><h3><a href="#/stories">An alumnus on his first year abroad</a></h3><p>What he wishes he had known as a student, and what he now tells juniors.</p><a class="more" href="#/stories">Read the story →</a></div></article>
+        <article class="card"><div class="img a2"><span>Photo</span></div><div class="body"><span class="eyebrow">News</span><h3><a href="#/stories">USTC and the Alumni Association</a></h3><p>New programmes for mentoring and career support this term.</p><a class="more" href="#/stories">Read the news →</a></div></article>
+        <article class="card"><div class="img a3"><span>Photo</span></div><div class="body"><span class="eyebrow">Message</span><h3><a href="#/stories">A welcome from our president</a></h3><p>Why a focused alumni network matters for USTC.</p><a class="more" href="#/stories">Read the message →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How it works</span><h2>Join in four steps</h2><p class="lead">The role you pick appears as a tag on every profile and post.</p></div>
+      <div class="grid g4 steps">
+        <div class="step"><div class="n">1</div><div><h3>Sign up</h3><p>Create your account with name, email and password.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>Pick a role</h3><p>Choose Alumni or Student — once, and only once.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>Get a tag</h3><p>An admin verifies you. A badge shows on your profile.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h3>Join in</h3><p>Post, connect, ask and refer — calmly and on purpose.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Benefits</span><h2>Built for everyone in the USTC community</h2><p class="lead" style="margin-bottom:32px">Same card pattern, three audiences.</p></div>
+      <div class="grid g3">
+        <article class="card"><div class="img"><span>Photo</span></div><div class="body"><h3>For students</h3><p>Real guidance from seniors and a clearer path to jobs and internships.</p><a class="more" href="#/guidance">Find guidance →</a></div></article>
+        <article class="card"><div class="img a2"><span>Photo</span></div><div class="body"><h3>For alumni</h3><p>A simple way to give back and to find capable juniors, one referral at a time.</p><a class="more" href="#/referrals">Start giving back →</a></div></article>
+        <article class="card"><div class="img a3"><span>Photo</span></div><div class="body"><h3>For USTC</h3><p>A stronger community that stays connected for life, across batches and borders.</p><a class="more" href="#/directory">Discover groups →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap event">
+      <div class="poster">Batch Reunion<small>Poster placeholder</small></div>
+      <div>
+        <div class="eyebrow">Featured event</div>
+        <h2>Annual Alumni Reunion</h2>
+        <div class="meta"><span>📅 Date to be announced</span><span>📍 USTC campus, Chattogram</span><span>🕔 BST (UTC+6)</span></div>
+        <p style="margin:0 0 20px">Meet batchmates, hear from guest speakers and connect with current students over tea and talks.</p>
+        <a class="btn btn-primary" href="#/events">Register for the reunion</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Referral board</span><h2>Recent openings from alumni</h2><p class="lead">Sign in as a verified student to apply. ${U.signedIn ? '' : '<a href="#/login">Log in</a> to see full details.'}</p></div>
+      <div class="rows">
+        ${U.referrals.slice(0,3).map(r=>{
+          const p=person(r.by);
+          return `<div class="row"><div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div><div><h4>${esc(r.title)} <span class="tag ${r.status==='open'?'tag-open':'tag-closed'}">${cap(r.status)}</span></h4><small>${esc(r.company)} · ${esc(r.loc)} · ${esc(r.type)} · posted by ${esc(p.n)} ${roleTag(p.role)}</small></div><a class="btn ${r.status==='open'?'btn-secondary':'btn-ghost'}" href="#/referrals">${r.status==='open'?'Apply for referral':'Closed'}</a></div>`;
+        }).join('')}
+      </div>
+      <p style="margin-top:20px"><a href="#/referrals"><b>See all openings →</b></a></p>
+    </div>
+  </section>
+
+  <section class="band dark principle">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--c-accent-400)">Our principle</div>
+      <h2>No reels.<br>No wasted time.</h2>
+      <p>USTCverse exists only to connect juniors with alumni and help them. Every feature serves that purpose, and nothing is built to keep people scrolling.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Communities</span><h2>Find your people</h2><p class="lead">Groups by batch, department, city and interest.</p></div>
+      <div class="chips">
+        <a class="chip on" href="#/directory">Batch</a><a class="chip" href="#/directory">CSE</a><a class="chip" href="#/directory">EEE</a><a class="chip" href="#/directory">BBA</a><a class="chip" href="#/directory">Civil</a>
+        <a class="chip" href="#/directory">Dhaka</a><a class="chip" href="#/directory">Chattogram</a><a class="chip" href="#/directory">Canada</a><a class="chip" href="#/directory">Japan</a><a class="chip" href="#/directory">Entrepreneurs</a><a class="chip" href="#/directory">Higher study</a>
+      </div>
+    </div>
+  </section>`);
+}
+</script>
+<script>
+/* ===== Public pages: About, Directory, Referrals, Guidance, Join, Login, Legal, Events, Stories, Give Back ===== */
+
+function pageHead(eyebrow,title,lead,crumb){
+  return `<div class="page-head"><div class="wrap">
+    ${crumb?`<div class="breadcrumb">${crumb}</div>`:''}
+    ${eyebrow?`<div class="eyebrow">${eyebrow}</div>`:''}
+    <h1>${title}</h1>
+    ${lead?`<p>${lead}</p>`:''}
+  </div></div>`;
+}
+
+function viewAbout(){
+  return publicPage(pageHead('About','A focused network for USTC','Built on one principle: help a junior reach an alumnus, or help an alumnus help a junior. Nothing else ships.',`<a href="#/">Home</a> · About`) + `
+  <div class="band white"><div class="wrap">
+    <div class="prose">
+      <h2>Our principle: no reels, no wasted time</h2>
+      <p>General social media is full of distractions — autoplay video, infinite scroll, engagement counters that turn a community into a feed race. USTCverse refuses all of that. Every screen has one clear primary action, every notification is batched by default, and the feed ends with "You're all caught up" instead of running forever.</p>
+      <p>This is not a design preference. It is the founding rule of the product: a feature ships only if it connects a junior with an alumnus or helps an alumnus help a junior. Anything else — reels, streaks, public like races — does not.</p>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>Sign up, pick a role, join in</h2></div>
+    <div class="grid g3 steps">
+      <div class="step"><div class="n">1</div><div><h3>Sign up</h3><p>Create your account and add your batch, department and proof of identity.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Pick a role</h3><p>Choose Alumni or Student once. An admin verifies you, usually within 48 hours.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Join in</h3><p>Post, connect, ask for guidance, share a vacancy or refer a junior.</p></div></div>
+    </div>
+  </div></div>
+
+  <div class="band tint"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Team</span><h2>Alumni Association and portal team</h2><p class="lead">Built by students, guided by the USTC Alumni Association.</p></div>
+    <div class="grid g3">
+      ${['Md Tashdid Rashid','Zahid Al Noor Himanta','Md Abdullah'].map(n=>`<div class="card plain"><div class="body"><div class="av lg" style="margin-bottom:12px">${initials(n)}</div><h3>${n}</h3><p class="muted">Portal team · CSE</p></div></div>`).join('')}
+    </div>
+  </div></div>
+
+  <div class="band white"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Contact</span><h2>Contact, FAQ and report a problem</h2></div>
+    <div class="grid g2">
+      <div class="panel">
+        <h4>Reach the team</h4>
+        <p class="muted">For verification questions, account issues and partnership ideas.</p>
+        <p><b>Email:</b> alumni@ustc.edu.bd<br><b>Office:</b> Alumni Association, USTC campus, Chattogram</p>
+        <a class="btn btn-primary" href="#/join">Join USTCverse</a>
+      </div>
+      <div class="panel">
+        <h4>Frequently asked</h4>
+        <details class="grp" open><summary>Who can join?</summary><p class="muted" style="padding:8px 0">Current USTC students and USTC graduates. Every account is verified by an admin before it can post or connect.</p></details>
+        <details class="grp"><summary>Can I change my role?</summary><p class="muted" style="padding:8px 0">No — you pick Alumni or Student once. Only an admin can change it, to keep role tags trustworthy.</p></details>
+        <details class="grp"><summary>Is my data public?</summary><p class="muted" style="padding:8px 0">No. The public directory shows only name, batch, department and role. Contact details are visible to connected members only.</p></details>
+        <details class="grp"><summary>How do I report abuse?</summary><p class="muted" style="padding:8px 0">Use the Report link on any post, profile or message. Reports go to the admin queue.</p></details>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+function viewDirectory(){
+  const list = U.people.filter(p=>p.role!=='admin');
+  return publicPage(pageHead('Community','Alumni Directory','Limited public fields for opted-in members. Full profiles require a verified login.',`<a href="#/">Home</a> · Community · Directory`) + `
+  <div class="band white"><div class="wrap">
+    <div class="flex-between mb-16">
+      <div class="chips">
+        <a class="chip on" href="#/directory">All</a><a class="chip" href="#/directory">Alumni</a><a class="chip" href="#/directory">Students</a><a class="chip" href="#/directory">CSE</a><a class="chip" href="#/directory">EEE</a><a class="chip" href="#/directory">BBA</a>
+      </div>
+      <input class="field" placeholder="Search by name, batch, company" style="max-width:280px" aria-label="Search directory">
+    </div>
+    <div class="grid g3">
+      ${list.map(p=>`<div class="card plain"><div class="body">
+        <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px">
+          <div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div>
+          <div><b>${esc(p.n)}</b> ${roleTag(p.role)} ${p.verified?verifiedTag():''}<br><small class="muted">Batch ${p.batch} · ${p.dept}</small></div>
+        </div>
+        <p class="muted" style="margin:0 0 12px;font-size:14px">${esc(p.headline)} · ${esc(p.loc)}</p>
+        <a class="btn btn-secondary btn-sm" href="${U.signedIn?'#/app/people/'+p.u:'#/login'}">${U.signedIn?'View profile':'Log in to view'}</a>
+      </div></div>`).join('')}
+    </div>
+    <p class="help mt-16">Students cannot see alumni private contact details. Connect first to message.</p>
+  </div></div>`);
+}
+
+function viewReferralsPublic(){
+  return publicPage(pageHead('Careers','Referral Board','Openings shared by verified alumni. Apply with a verified student account.',`<a href="#/">Home</a> · Careers · Referrals`) + `
+  <div class="band white"><div class="wrap">
+    <div class="chips mb-16">
+      <a class="chip on" href="#/referrals">All</a><a class="chip" href="#/referrals">Internship</a><a class="chip" href="#/referrals">Full time</a><a class="chip" href="#/referrals">Remote</a><a class="chip" href="#/referrals">CSE</a><a class="chip" href="#/referrals">EEE</a>
+    </div>
+    <div class="rows">
+      ${U.referrals.map(r=>{
+        const p=person(r.by);
+        return `<div class="row"><div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div><div>
+          <h4>${esc(r.title)} <span class="tag ${r.status==='open'?'tag-open':'tag-closed'}">${cap(r.status)}</span></h4>
+          <small>${esc(r.company)} · ${esc(r.loc)} · ${esc(r.type)} · ${r.dept} focus · posted by ${esc(p.n)} ${roleTag(p.role)} · ${r.posted}</small>
+          <div class="tags"><span class="chip">${r.remote?'Remote':'On-site'}</span><span class="chip">Deadline: ${r.deadline}</span></div>
+        </div>
+        <a class="btn ${r.status==='open'?'btn-primary':'btn-secondary'}" href="${r.status==='open'?(U.signedIn?'#/app/referrals':'#/login'):'#/referrals'}">${r.status==='open'?(U.signedIn?'Apply for referral':'Log in to apply'):'Closed'}</a></div>`;
+      }).join('')}
+    </div>
+    <p class="help mt-16">Student application statuses: Applied → Under review → Referred or Declined. Limit one active application per vacancy.</p>
+  </div></div>`);
+}
+
+function viewGuidancePublic(){
+  return publicPage(pageHead('Careers','Guidance Q&amp;A','Real questions from students, answered by alumni who walked the same path.',`<a href="#/">Home</a> · Careers · Guidance`) + `
+  <div class="band white"><div class="wrap">
+    <div class="flex-between mb-16">
+      <div class="chips">
+        <a class="chip on" href="#/guidance">All</a><a class="chip" href="#/guidance">Career</a><a class="chip" href="#/guidance">Higher study</a><a class="chip" href="#/guidance">Interview</a><a class="chip" href="#/guidance">Abroad</a><a class="chip" href="#/guidance">Projects</a>
+      </div>
+      ${U.signedIn ? '<a class="btn btn-primary" href="#/app/guidance">Ask a question</a>' : '<a class="btn btn-accent" href="#/join">Join to ask</a>'}
+    </div>
+    <div class="grid" style="gap:16px">
+      ${U.questions.map(q=>{
+        const p=person(q.by);
+        return `<article class="post">
+          <header><div class="av s">${initials(p.n)}</div><div><b>${esc(p.n)} ${roleTag(p.role)}</b><small>Topic: ${q.topic} · ${q.answered?'Answered':'Unanswered'}</small></div></header>
+          <p>${esc(q.body)}</p>
+          ${q.answered ? `<div class="panel tight mt-16" style="background:var(--c-primary-100);border-color:var(--c-primary-200)"><b>${esc(person(q.answers[0].by).n)} ${roleTag('alumni')} ${q.answers[0].helpful?'<span class="tag tag-verified">✓ Helpful</span>':''}</b><p style="margin:6px 0 0">${esc(q.answers[0].body)}</p></div>` : '<p class="muted mt-16" style="margin:12px 0 0">Waiting for an alumni answer.</p>'}
+          <div class="actions">${U.signedIn?'<button class="btn btn-ghost btn-sm" onclick="U.toast(\'Open in the app for full thread\')">View thread →</button>':'<a class="btn btn-ghost btn-sm" href="#/login">Log in to answer</a>'}</div>
+        </article>`;
+      }).join('')}
+    </div>
+  </div></div>`);
+}
+
+function viewJoin(){
+  return publicPage(pageHead('Join USTCverse','Sign up and pick a role','One account, one role, verified by an admin. Then you can post, connect and refer.',`<a href="#/">Home</a> · Join`) + `
+  <div class="band white"><div class="wrap">
+    <div class="grid g2" style="gap:32px;align-items:start">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">Create your account</h3>
+        <form class="form-grid" onsubmit="U.joinNext(event)">
+          <div><label for="jn-name">Full name</label><input id="jn-name" class="field" value="" placeholder="Your real name" required><div class="help">Shown on your profile.</div></div>
+          <div><label for="jn-email">Email</label><input id="jn-email" type="email" class="field" placeholder="you@example.com" required></div>
+          <div><label for="jn-pass">Password</label><input id="jn-pass" type="password" class="field" placeholder="At least 8 characters" required><div class="help">Stored hashed (bcrypt or argon2 in production).</div></div>
+          <fieldset class="fieldset"><legend>I am a</legend>
+            <div class="row-wrap">
+              <label class="chip"><input type="radio" name="role" value="alumni" style="margin-right:6px" checked> Alumni</label>
+              <label class="chip"><input type="radio" name="role" value="student" style="margin-right:6px"> Student</label>
+            </div>
+            <div class="help">You choose once. An admin can change it later if needed.</div>
+          </fieldset>
+          <div><label for="jn-batch">Batch</label><input id="jn-batch" class="field" placeholder="e.g. 28" required></div>
+          <div><label for="jn-dept">Department</label><select id="jn-dept" class="field"><option>CSE</option><option>EEE</option><option>BBA</option><option>Civil</option><option>Architecture</option><option>Pharmacy</option><option>English</option></select></div>
+          <div><label for="jn-proof">Proof of identity</label><input id="jn-proof" class="field" placeholder="Student ID, USTC email or graduation doc" required><div class="help">Alumni: student ID or graduation document. Students: current student ID or USTC email.</div></div>
+          <label style="font-weight:400"><input type="checkbox" required style="margin-right:6px"> I agree to the <a href="#/legal/code-of-conduct">code of conduct</a> and <a href="#/legal/terms">terms</a>.</label>
+          <button class="btn btn-primary btn-block" type="submit">Submit for verification</button>
+        </form>
+      </div>
+      <div>
+        <div class="banner info mb-16"><b>What happens next</b><p>Your account is Pending until an admin approves it — usually within 48 hours. You can edit your profile while you wait, but you cannot post, connect or message.</p></div>
+        <div class="panel">
+          <h4 style="margin-bottom:12px">Onboarding checklist (after approval)</h4>
+          <ol style="margin:0;padding-left:20px;line-height:28px">
+            <li>Complete your profile: headline, skills, work history.</li>
+            <li>Send your first connection request.</li>
+            <li>Write or answer your first post.</li>
+            <li>Alumni: post a vacancy or answer a guidance question.</li>
+          </ol>
+        </div>
+        <p class="muted mt-16">Already have an account? <a href="#/login">Log in</a>.</p>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+function viewLogin(){
+  return publicPage(pageHead('Members','Log in','Welcome back. Sign in to continue to the USTCverse app.',`<a href="#/">Home</a> · Log in`) + `
+  <div class="band white"><div class="wrap">
+    <div style="max-width:440px;margin:0 auto">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">Sign in</h3>
+        <form class="form-grid" onsubmit="event.preventDefault();U.signIn('student');">
+          <div><label for="lg-email">Email</label><input id="lg-email" type="email" class="field" placeholder="you@example.com" required></div>
+          <div><label for="lg-pass">Password</label><input id="lg-pass" type="password" class="field" placeholder="Your password" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+        <div class="divider"></div>
+        <p class="muted" style="text-align:center;margin:0 0 12px">Demo — quick sign in as:</p>
+        <div class="row-wrap" style="justify-content:center">
+          <button class="btn btn-secondary btn-sm" onclick="U.signIn('student')">Student</button>
+          <button class="btn btn-secondary btn-sm" onclick="U.signIn('alumni')">Alumni</button>
+          <button class="btn btn-secondary btn-sm" onclick="U.signIn('admin')">Admin</button>
+        </div>
+        <div class="divider"></div>
+        <p style="margin:0;text-align:center"><a href="#/join">Forgot password?</a> · <a href="#/join">Create an account</a></p>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+function viewLegal(kind){
+  const pages = {
+    'privacy':{t:'Privacy policy',b:['We collect only what USTCverse needs: your name, email, batch, department, proof of identity, and the content you choose to post.','You control who sees your contact details and who can message you. The public directory shows only name, batch, department and role for members who opt in.','We never sell your data. We do not run third-party advertising trackers.','You can request a data export or deletion at any time from Settings → Data (Phase 2).','Passwords are hashed with bcrypt or argon2. All traffic is HTTPS only.','Verification proofs are stored encrypted and deleted after review where policy allows.']},
+    'terms':{t:'Terms of use',b:['USTCverse is a community product of the USTC Alumni Association. By using it you agree to keep your account secure and your content lawful.','You pick a role once (Alumni or Student). Misrepresenting your status is a serious violation and leads to suspension.','You grant USTCverse a non-exclusive licence to display content you post, solely to operate the service.','Vacancies and referrals are introductions, not employment guarantees. USTCverse is not a party to any hiring relationship.','We may suspend or remove accounts that violate these terms or the code of conduct.','These terms may change; material changes are announced in advance.']},
+    'code-of-conduct':{t:'Community code of conduct',b:['Be respectful. Disagree on ideas, not people. No harassment, hate speech or personal attacks.','Be honest. Do not impersonate, fake credentials or post misleading opportunities.','Be useful. Share openings, guidance and updates that help someone. No spam, no engagement bait, no reshare chains.','Respect privacy. Do not share another member\'s contact details without consent.','Report, do not retaliate. Use Report on any post, profile or message. Moderators review within the target SLA.','Violations are handled with remove, warn, suspend — in that order of severity.']},
+    'accessibility':{t:'Accessibility statement',b:['USTCverse targets WCAG 2.2 AA.','Every page has a skip link, landmark regions (header, nav, main, footer) and a visible focus ring.','The mega-menu, dialogs, tabs and composer are fully keyboard operable. Menus close on Escape.','Touch targets are at least 44 × 44 px. Text resizes to 200% without loss of layout.','Forms have associated labels, an error summary and inline error text that never relies on color alone.','Bangla and English content are both supported with correct font fallbacks.']}
+  };
+  const p = pages[kind] || pages['privacy'];
+  return publicPage(pageHead('Legal',p.t,'',`<a href="#/">Home</a> · Legal · ${p.t}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="article">
+      ${p.b.map((para,i)=>`<h2>${i+1}. ${p.b.length>4?'Section '+ (i+1):''}</h2><p>${esc(para)}</p>`).join('')}
+      <p class="muted">Last updated: 30 November 2026. Questions: <a href="#/about">contact the team</a>.</p>
+    </div>
+  </div></div>`);
+}
+
+function viewEvents(){
+  return publicPage(pageHead('Events','Events, reunions and career talks','Gather with batchmates, hear from speakers and meet current students.',`<a href="#/">Home</a> · Events`) + `
+  <div class="band white"><div class="wrap">
+    <div class="chips mb-16"><a class="chip on" href="#/events">All</a><a class="chip" href="#/events">Reunions</a><a class="chip" href="#/events">Career</a><a class="chip" href="#/events">Student</a><a class="chip" href="#/events">University</a></div>
+    <div class="grid g3">
+      ${U.events.map((e,i)=>`<article class="card"><div class="img ${['','a2','a3','a4'][i%4]}"><span>${esc(e.kind)}</span></div><div class="body"><span class="eyebrow">${esc(e.kind)}</span><h3><a href="#/events/${e.slug}">${esc(e.title)}</a></h3><p>${e.date} · ${esc(e.loc)} · ${e.time}</p><small class="muted">${e.rsvp}/${e.capacity} registered</small><a class="more" href="#/events/${e.slug}">View and register →</a></div></article>`).join('')}
+    </div>
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Events ship after the MVP. Each event has a detail page with RSVP and a calendar (.ics) download.</p></p>
+  </div></div>`);
+}
+
+function viewStories(){
+  return publicPage(pageHead('Stories','Spotlights, news and notes','Alumni stories, USTC news and a monthly newsletter.',`<a href="#/">Home</a> · Stories`) + `
+  <div class="band white"><div class="wrap">
+    <div class="tabs mb-16"><a class="on" href="#/stories">All</a><a href="#/stories/spotlights">Spotlights</a><a href="#/stories/news">News</a><a href="#/stories/newsletter">Newsletter</a><a href="#/stories/alumni-notes">Alumni notes</a></div>
+    <div class="grid g3">
+      ${U.stories.map((s,i)=>`<article class="card"><div class="img ${s.img||['','a2','a3'][i%3]}"><span>${esc(s.kind)}</span></div><div class="body"><span class="eyebrow">${esc(s.kind)}</span><h3><a href="#/stories/${s.slug}">${esc(s.title)}</a></h3><p>${esc(s.excerpt)}</p><a class="more" href="#/stories/${s.slug}">Read →</a></div></article>`).join('')}
+    </div>
+    <div class="panel tint mt-16 flex-between"><div><h4>Subscribe to the newsletter</h4><p class="muted" style="margin:4px 0 0">One email per month. Reunions, referrals and community news.</p></div><a class="btn btn-primary" href="#/stories/newsletter">Subscribe →</a></div>
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Stories, the newsletter and alumni notes ship after the MVP.</p></p>
+  </div></div>`);
+}
+
+function viewGiveBack(){
+  return publicPage(pageHead('Give Back','Volunteer, mentor, share a vacancy','Simple, low-effort ways for alumni to help juniors and USTC.',`<a href="#/">Home</a> · Give Back`) + `
+  <div class="band white"><div class="wrap">
+    <div class="grid g3">
+      <div class="card plain"><div class="body"><h3>Volunteer</h3><p>Help the association run events, verification and moderation.</p><a class="more" href="#/give-back/volunteer">See opportunities →</a></div></div>
+      <div class="card plain"><div class="body"><h3>Become a mentor</h3><p>List your topics and capacity. Students request through structured matching.</p><a class="more" href="#/give-back/mentor">List topics →</a></div></div>
+      <div class="card plain"><div class="body"><h3>Share a vacancy</h3><p>One referral can change a path. Post a job and refer a capable junior.</p><a class="more" href="#/referrals">Post a vacancy →</a></div></div>
+    </div>
+    <div class="panel tint mt-24 flex-between"><div><h3>Scholarships and fund</h3><p class="muted" style="margin:4px 0 0">Support USTC students through scholarships and emergency aid. Information only at first.</p></div><a class="btn btn-primary" href="#/give-back/donate">Learn more →</a></div>
+  </div></div>`);
+}
+
+/* ===== Member app views ===== */
+
+function viewFeed(){
+  if(!U.signedIn) return viewLogin();
+  const me = U.role==='alumni'?person('nusrat-a'):U.role==='admin'?person('mahmud-a'):person('rafi-k');
+  return appShell('feed', `
+    <div class="composer">
+      <div class="av ${me.role==='student'?'s':''}">${initials(me.n)}</div>
+      <div style="flex:1">
+        <textarea placeholder="Share an update, tip or opportunity..." aria-label="Write a post" id="post-input"></textarea>
+        <div class="flex" style="gap:8px;margin-top:8px">
+          <span class="chip">📷 Image (optional)</span>
+          <span class="chip">🏷 Tip / Update / Opportunity</span>
+          <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="U.publishPost()">Post</button>
+        </div>
+      </div>
+    </div>
+    <div id="feed-list">
+      ${U.posts.map(p=>renderPost(p)).join('')}
+    </div>
+    <div style="text-align:center;margin:8px 0"><button class="btn btn-secondary btn-sm" onclick="U.toast('No more posts — you are caught up')">Load more</button></div>
+    <div class="end">Feed ends here. No endless scroll. ✓</div>
+  `);
+}
+
+function renderPost(p){
+  const author = person(p.by);
+  return `<article class="post" id="post-${p.id}">
+    <header><div class="av ${author.role==='student'?'s':''}">${initials(author.n)}</div><div><b><a href="#/app/people/${author.u}" style="color:inherit">${esc(author.n)}</a> ${roleTag(author.role)} ${author.verified?verifiedTag():''}</b><small>Batch ${author.batch} · ${author.dept} · ${author.headline} · ${p.time}</small></div></header>
+    <p>${esc(p.body)}</p>
+    ${p.topic?`<div class="mt-8"><span class="chip">${p.topic}</span></div>`:''}
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="U.toast('Marked Helpful (private to author)')">👍 Helpful</button>
+      <button class="btn btn-ghost" onclick="U.toast('Comment box would open here')">💬 Comment</button>
+      <button class="btn btn-ghost" onclick="U.toast('Saved to your saved list')">🔖 Save</button>
+    </div>
+  </article>`;
+}
+
+function viewNetwork(){
+  if(!U.signedIn) return viewLogin();
+  return appShell('network', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0">
+      <h1 style="font-size:30px;line-height:38px">My network</h1>
+      <p class="muted" style="margin:4px 0 0">Connections, requests and people you may know.</p>
+    </div>
+    <div class="tabs mb-16"><a class="on" href="#/app/network">Connections</a><a href="#/app/network">Requests</a><a href="#/app/network">Following</a><a href="#/app/network">Suggestions</a></div>
+    <div class="grid g2">
+      ${U.people.filter(p=>p.role!=='admin').map(p=>`<div class="card plain"><div class="body">
+        <div class="flex" style="gap:12px;align-items:center">
+          <a href="#/app/people/${p.u}" class="av ${p.role==='student'?'s':''}" style="text-decoration:none">${initials(p.n)}</a>
+          <div style="flex:1"><b>${esc(p.n)} ${roleTag(p.role)}</b><br><small class="muted">${esc(p.headline)}</small><br><small class="muted">Batch ${p.batch} · ${p.dept} · ${esc(p.loc)}</small></div>
+        </div>
+        <div class="row-wrap mt-16">
+          <button class="btn btn-primary btn-sm" onclick="U.toast('Connection request sent to ${esc(p.n)}')">Connect</button>
+          <button class="btn btn-secondary btn-sm" onclick="location.hash='#/app/messages'">Message</button>
+          <button class="btn btn-ghost btn-sm" onclick="U.toast('Following ${esc(p.n)}')">Follow</button>
+        </div>
+      </div></div>`).join('')}
+    </div>
+  `);
+}
+
+function viewProfile(username){
+  if(!U.signedIn) return viewLogin();
+  const p = person(username);
+  const isMe = false;
+  return appShell('', `
+    <div class="profile-cover"></div>
+    <div class="profile-head">
+      <div class="av lg ${p.role==='student'?'s':''}">${initials(p.n)}</div>
+      <div class="flex-between mt-16">
+        <div>
+          <h3>${esc(p.n)} ${roleTag(p.role)} ${p.verified?verifiedTag():''}</h3>
+          <div class="meta-line">${esc(p.headline)} · ${esc(p.loc)}</div>
+          <div class="meta-line">Batch ${p.batch} · ${p.dept}</div>
+          ${p.role==='alumni' && (p.mentor||p.refer)?`<div class="row-wrap mt-8">${p.mentor?'<span class="tag tag-open">Open to mentor</span>':''}${p.refer?'<span class="tag tag-open">Can refer</span>':''}</div>`:''}
+          ${p.role==='student' && p.looking?`<div class="row-wrap mt-8"><span class="tag tag-open">Looking for: ${p.looking}</span></div>`:''}
+        </div>
+        <div class="row-wrap">
+          <button class="btn btn-primary" onclick="U.toast('Connection request sent')">Connect</button>
+          <a class="btn btn-secondary" href="#/app/messages">Message</a>
+          <button class="btn btn-ghost" onclick="U.toast('Following ${esc(p.n)}')">Follow</button>
+        </div>
+      </div>
+    </div>
+    <div class="tabs mt-16"><a class="on" href="#/app/people/${p.u}">About</a><a href="#/app/people/${p.u}">Posts</a><a href="#/app/people/${p.u}">Experience</a><a href="#/app/people/${p.u}">Skills</a><a href="#/app/people/${p.u}">Referrals</a></div>
+    <div class="grid g2 mt-16">
+      <div class="panel"><h4>About</h4><p class="muted" style="margin:6px 0 0">${esc(p.about)}</p></div>
+      <div class="panel"><h4>Skills</h4><div class="chips mt-8">${p.skills.length?p.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join(''):'<span class="muted">No skills listed yet.</span>'}</div></div>
+    </div>
+    ${p.role==='alumni'?`<div class="panel mt-16"><h4>Referrals posted</h4><div class="rows mt-8">${U.referrals.filter(r=>r.by===p.u).map(r=>`<div class="row"><div class="av">${initials(p.n)}</div><div><h4>${esc(r.title)} <span class="tag ${r.status==='open'?'tag-open':'tag-closed'}">${cap(r.status)}</span></h4><small>${esc(r.company)} · ${esc(r.loc)} · ${r.posted}</small></div><a class="btn btn-secondary btn-sm" href="#/app/referrals">View</a></div>`).join('')}</div></div>`:''}
+  `, {rightRail:false});
+}
+
+function viewAppReferrals(){
+  if(!U.signedIn) return viewLogin();
+  const isAlumni = U.role==='alumni';
+  return appShell('referrals', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0">
+      <div class="flex-between">
+        <div><h1 style="font-size:30px;line-height:38px">Referral board</h1><p class="muted" style="margin:4px 0 0">Open vacancies from alumni. ${U.role==='student'?'Apply with a short note and your profile.':'Post a vacancy and refer capable juniors.'}</p></div>
+        ${isAlumni?'<a class="btn btn-accent" href="#" onclick="U.toast(\'Post a vacancy form would open here\');return false;">Post a vacancy</a>':''}
+      </div>
+    </div>
+    <div class="chips mb-16"><a class="chip on" href="#/app/referrals">All</a><a class="chip" href="#/app/referrals">Internship</a><a class="chip" href="#/app/referrals">Full time</a><a class="chip" href="#/app/referrals">Remote</a><a class="chip" href="#/app/referrals">My department</a>${isAlumni?'<a class="chip" href="#/app/referrals">Mine</a>':'<a class="chip" href="#/app/referrals">My applications</a>'}</div>
+    <div class="rows">
+      ${U.referrals.map(r=>{
+        const p=person(r.by);
+        return `<div class="row"><div class="av">${initials(p.n)}</div><div>
+          <h4>${esc(r.title)} <span class="tag ${r.status==='open'?'tag-open':'tag-closed'}">${cap(r.status)}</span></h4>
+          <small>${esc(r.company)} · ${esc(r.loc)} · ${esc(r.type)} · ${r.dept} focus · ${esc(p.n)} ${roleTag(p.role)} · ${r.posted}</small>
+          <div class="tags"><span class="chip">${r.remote?'Remote':'On-site'}</span><span class="chip">Deadline: ${r.deadline}</span></div>
+        </div>
+        <div class="row-wrap">${isAlumni?'<button class="btn btn-secondary btn-sm" onclick="U.toast(\'Applicants list would open here\')">Applicants</button>':(r.status==='open'?'<button class="btn btn-primary btn-sm" onclick="U.applyReferral(\''+r.title+'\')">Apply</button>':'<button class="btn btn-secondary btn-sm" disabled>Closed</button>')}</div></div>`;
+      }).join('')}
+    </div>
+    ${!isAlumni?`<div class="panel mt-16"><h4>My applications</h4><div class="rows mt-8"><div class="row"><div class="av s">RK</div><div><h4>Junior Software Engineer <span class="tag tag-warn">Under review</span></h4><small>Northbeam · applied 1 day ago</small></div><a class="btn btn-ghost btn-sm" href="#/app/messages">Message alumnus</a></div></div></div>`:''}
+  `);
+}
+
+function viewAppGuidance(){
+  if(!U.signedIn) return viewLogin();
+  const isStudent = U.role==='student';
+  return appShell('guidance', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0">
+      <div class="flex-between">
+        <div><h1 style="font-size:30px;line-height:38px">Guidance Q&amp;A</h1><p class="muted" style="margin:4px 0 0">${isStudent?'Ask a question, get alumni answers.':'Answer queue filtered by your department and topics.'}</p></div>
+        ${isStudent?'<a class="btn btn-accent" href="#" onclick="U.askQuestion();return false;">Ask a question</a>':'<a class="btn btn-secondary" href="#/app/guidance">My answer queue</a>'}
+      </div>
+    </div>
+    <div class="chips mb-16"><a class="chip on" href="#/app/guidance">All</a><a class="chip" href="#/app/guidance">Career</a><a class="chip" href="#/app/guidance">Higher study</a><a class="chip" href="#/app/guidance">Interview</a><a class="chip" href="#/app/guidance">Abroad</a><a class="chip" href="#/app/guidance">Projects</a></div>
+    <div id="qa-list">
+      ${U.questions.map(q=>{
+        const p=person(q.by);
+        return `<article class="post">
+          <header><div class="av s">${initials(p.n)}</div><div><b>${esc(p.n)} ${roleTag(p.role)}</b><small>Topic: ${q.topic} · ${q.answered?'Answered':'Unanswered'} · ${q.vis}</small></div></header>
+          <p>${esc(q.body)}</p>
+          ${q.answered ? `<div class="panel tight mt-16" style="background:var(--c-primary-100);border-color:var(--c-primary-200)"><b>${esc(person(q.answers[0].by).n)} ${roleTag('alumni')} ${q.answers[0].helpful?'<span class="tag tag-verified">✓ Helpful</span>':''}</b><p style="margin:6px 0 0">${esc(q.answers[0].body)}</p></div>` : '<p class="muted mt-16" style="margin:12px 0 0">Waiting for an alumni answer.</p>'}
+          <div class="actions">${!isStudent && !q.answered?'<button class="btn btn-primary btn-sm" onclick="U.answerQuestion('+q.id+')">Answer</button>':''}${isStudent?'<button class="btn btn-ghost btn-sm" onclick="U.toast(\'Marked Helpful (only the author can mark this)\')">Mark helpful</button>':''}<button class="btn btn-ghost btn-sm" onclick="U.toast(\'Comment box would open here\')">Comment</button></div>
+        </article>`;
+      }).join('')}
+    </div>
+  `);
+}
+
+function viewMessages(){
+  if(!U.signedIn) return viewLogin();
+  const conv = U.people.filter(p=>p.role==='alumni')[0];
+  return appShell('messages', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Messages</h1><p class="muted" style="margin:4px 0 0">One-to-one, connected members only. No typing indicators in MVP.</p></div>
+    <div class="msg-layout">
+      <div class="msg-list">
+        ${U.people.filter(p=>p.role==='alumni').map((p,i)=>`<div class="conv ${i===0?'on':''}" onclick="U.toast('Conversation with ${esc(p.n)} is open')"><div class="av">${initials(p.n)}</div><div style="flex:1;min-width:0"><b>${esc(p.n)} ${roleTag(p.role)}</b><small>Happy to help with backend careers...</small></div></div>`).join('')}
+      </div>
+      <div class="msg-thread">
+        <div class="head"><div class="av">${initials(conv.n)}</div><div><b>${esc(conv.n)} ${roleTag(conv.role)}</b><small class="muted">Batch ${conv.batch} · ${conv.dept}</small></div></div>
+        <div class="body">
+          <div class="bubble in">Hi Nusrat, I am a 7th-semester CSE student. Could I ask about your path to a backend role abroad?<small>Yesterday · 9:42 PM</small></div>
+          <div class="bubble out">Of course. Send your questions and I will reply tonight.<small>Yesterday · 9:45 PM</small></div>
+          <div class="bubble in">What is the one project that helped you most in interviews?<small>Today · 8:10 AM</small></div>
+          <div class="bubble out">A small URL shortener I built end to end — queue, cache, rate limit. Be ready to explain every choice.<small>Today · 8:14 AM</small></div>
+        </div>
+        <div class="compose"><input class="field" placeholder="Write a message..." aria-label="Message"><button class="btn btn-primary btn-sm" onclick="U.toast('Message sent (batched email notification queued)')">Send</button></div>
+      </div>
+    </div>
+  `, {rightRail:false});
+}
+
+function viewNotifications(){
+  if(!U.signedIn) return viewLogin();
+  return appShell('notifications', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0">
+      <div class="flex-between"><div><h1 style="font-size:30px;line-height:38px">Notifications</h1><p class="muted" style="margin:4px 0 0">Daily digest by default. Instant only for connection accepted, referral status, message and guidance answer.</p></div></div>
+    </div>
+    <div class="banner info mb-16"><b>Daily digest</b><p>You will get one email per day with everything below. Change this in <a href="#/app/settings">settings</a>.</p></div>
+    <div class="rows">
+      ${U.notifications.map(n=>`<div class="row"><div class="av">${n.kind==='referral'?'R':n.kind==='message'?'M':n.kind==='guidance'?'G':'C'}</div><div><h4>${n.t}</h4><small>${esc(n.b)} · ${n.time}</small></div><button class="btn btn-ghost btn-sm" onclick="U.toast('Marked read')">Mark read</button></div>`).join('')}
+    </div>
+  `);
+}
+
+function viewSettings(){
+  if(!U.signedIn) return viewLogin();
+  return appShell('settings', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Settings</h1><p class="muted" style="margin:4px 0 0">Profile, account, privacy, notifications and data.</p></div>
+    <div class="tabs mb-16"><a class="on" href="#/app/settings">Profile</a><a href="#/app/settings">Account</a><a href="#/app/settings">Privacy</a><a href="#/app/settings">Notifications</a><a href="#/app/settings">Data</a></div>
+    <div class="grid g2">
+      <div class="panel"><h4>Profile</h4>
+        <div class="form-grid mt-8">
+          <div><label>Headline</label><input class="field" value="Software Engineer at Northbeam"></div>
+          <div><label>Location</label><input class="field" value="Toronto, Canada"></div>
+          <div><label>About</label><textarea class="field">Backend engineer helping juniors with careers, interviews and studying abroad.</textarea></div>
+          <div><label>Skills (comma separated)</label><input class="field" value="Python, SQL, System design, Interview prep"></div>
+          <button class="btn btn-primary" onclick="U.toast('Profile saved')">Save profile</button>
+        </div>
+      </div>
+      <div class="panel"><h4>Privacy</h4>
+        <div class="form-grid mt-8">
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Show me in the public directory (limited fields)</label>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Allow connection requests from anyone</label>
+          <label style="font-weight:400"><input type="checkbox" style="margin-right:6px"> Allow messages only from connections</label>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Hide my contact details from non-connections</label>
+          <button class="btn btn-primary" onclick="U.toast('Privacy settings saved')">Save privacy</button>
+        </div>
+      </div>
+      <div class="panel"><h4>Notifications</h4>
+        <div class="form-grid mt-8">
+          <label style="font-weight:400"><input type="radio" name="digest" checked style="margin-right:6px"> Daily email digest (default)</label>
+          <label style="font-weight:400"><input type="radio" name="digest" style="margin-right:6px"> Weekly digest</label>
+          <label style="font-weight:400"><input type="radio" name="digest" style="margin-right:6px"> No email, in-app only</label>
+          <div class="divider"></div>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Instant: connection accepted</label>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Instant: referral status change</label>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Instant: direct message</label>
+          <label style="font-weight:400"><input type="checkbox" checked style="margin-right:6px"> Instant: guidance answer</label>
+        </div>
+      </div>
+      <div class="panel"><h4>Data</h4>
+        <p class="muted">You can export or request deletion of your data (Phase 2).</p>
+        <div class="row-wrap"><button class="btn btn-secondary" onclick="U.toast('Export request queued')">Download my data</button><button class="btn btn-danger" onclick="U.toast('Deletion requires confirmation')">Delete my account</button></div>
+      </div>
+    </div>
+  `);
+}
+
+function viewSearch(){
+  if(!U.signedIn) return viewLogin();
+  return appShell('', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Search</h1></div>
+    <input class="field" placeholder="Search by name, batch, department, company, city, skill" value="" aria-label="Search">
+    <div class="chips mt-16 mb-16"><span class="chip on">People</span><span class="chip">Posts</span><span class="chip">Jobs</span></div>
+    <div class="grid g3">
+      ${U.people.filter(p=>p.role!=='admin').map(p=>miniPersonCard(p)).join('')}
+    </div>
+  `);
+}
+
+function miniPersonCard(p){
+  return `<div class="card plain"><div class="body">
+    <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px">
+      <a href="#/app/people/${p.u}" class="av ${p.role==='student'?'s':''}" style="text-decoration:none">${initials(p.n)}</a>
+      <div><b>${esc(p.n)} ${roleTag(p.role)}</b><br><small class="muted">Batch ${p.batch} · ${p.dept}</small></div>
+    </div>
+    <p class="muted" style="margin:0 0 12px;font-size:14px">${esc(p.headline)}</p>
+    <a class="btn btn-secondary btn-sm" href="#/app/people/${p.u}">View profile</a>
+  </div></div>`;
+}
+
+/* ===== Phase 2: Events, Stories, Mentorship, Resources, Groups, Give Back ===== */
+
+function groupCard(g, kind){
+  const lead = g.lead ? person(g.lead) : null;
+  return `<a class="card plain" href="#/community/groups/${kind}/${g.slug}" style="text-decoration:none;color:inherit"><div class="body">
+    <div class="flex-between"><h3 style="font-size:20px">${esc(g.label)}</h3><span class="tag tag-open">${g.members} members</span></div>
+    <p class="muted" style="margin:6px 0 12px">${esc(g.desc)}</p>
+    ${lead?`<div class="mini" style="margin:0"><div class="av ${lead.role==='student'?'s':''}">${initials(lead.n)}</div><div><b>${esc(lead.n)}</b><small>Group leader</small></div></div>`:'<p class="muted" style="margin:0;font-size:14px">Leader needed — volunteer in Give Back.</p>'}
+  </div></a>`;
+}
+
+function viewGroups(kind){
+  const titles = {batches:'Groups by batch',departments:'Groups by department',regions:'Groups by region',interests:'Groups by interest'};
+  const list = U.groups[kind] || [];
+  return publicPage(pageHead('Community',titles[kind]||'Groups',kind==='batches'?'Auto-created for every batch.':kind==='departments'?'Auto-created for every department.':kind==='regions'?'Members by city and country.':'Professional and interest groups, created by admin or approved leaders.',`<a href="#/">Home</a> · Community · ${titles[kind]||'Groups'}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="chips mb-16">
+      <a class="chip ${kind==='batches'?'on':''}" href="#/community/batches">Batches</a>
+      <a class="chip ${kind==='departments'?'on':''}" href="#/community/departments">Departments</a>
+      <a class="chip ${kind==='regions'?'on':''}" href="#/community/regions">Regions</a>
+      <a class="chip ${kind==='interests'?'on':''}" href="#/community/interests">Interests</a>
+    </div>
+    <div class="grid g3">${list.map(g=>groupCard(g,kind)).join('')}</div>
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Batch and department groups are auto-created. Regional and interest groups are created by an admin or an approved group leader.</p></p>
+  </div></div>`);
+}
+
+function viewGroupDetail(kind, slug){
+  const list = U.groups[kind] || [];
+  const g = list.find(x=>x.slug===slug);
+  if(!g) return notFound('Group not found');
+  const lead = g.lead ? person(g.lead) : null;
+  const members = U.people.filter(p=>p.role!=='admin').slice(0,4);
+  return publicPage(pageHead('Community',esc(g.label),esc(g.desc),`<a href="#/">Home</a> · <a href="#/community/${kind}">${cap(kind)}</a> · ${esc(g.label)}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="flex-between mb-16">
+      <div class="row-wrap"><span class="tag tag-open">${g.members} members</span>${lead?`<span class="tag tag-verified">Leader: ${esc(lead.n)}</span>`:''}</div>
+      ${U.signedIn?'<button class="btn btn-primary btn-sm" onclick="U.toast(\'Joined group '+esc(g.label)+'\')">Join group</button>':'<a class="btn btn-accent btn-sm" href="#/join">Join to participate</a>'}
+    </div>
+    <div class="grid g2">
+      <div class="panel"><h4>About this group</h4><p class="muted" style="margin:6px 0 12px">${esc(g.desc)}</p><p class="muted">Posts in this group appear in your feed once you join. Group leaders can pin one post and schedule events.</p></div>
+      <div class="panel"><h4>Group members</h4><div class="mt-8">${members.map(p=>miniPerson(p)).join('')}</div></div>
+    </div>
+    <div class="panel mt-16"><h4>Recent group posts</h4><div class="mt-8">${U.posts.slice(0,2).map(p=>renderPost(p)).join('')}</div></div>
+    ${U.signedIn?`<div class="composer mt-16"><div class="av s">YO</div><div style="flex:1"><textarea placeholder="Post to ${esc(g.label)}..." aria-label="Post to group"></textarea><div class="flex" style="gap:8px;margin-top:8px"><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="U.toast('Posted to ${esc(g.label)}')">Post to group</button></div></div></div>`:''}
+  </div></div>`);
+}
+
+function viewEventDetail(slug){
+  const ev = U.events.find(e=>e.slug===slug);
+  if(!ev) return notFound('Event not found');
+  const host = person(ev.host==='Alumni Association'||ev.host==='USTC'||ev.host==='CSE Society'?'mahmud-a':ev.host);
+  const spots = ev.capacity - ev.rsvp;
+  return publicPage(pageHead('Events',esc(ev.title),esc(ev.desc),`<a href="#/">Home</a> · <a href="#/events">Events</a> · ${esc(ev.title)}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="grid g2" style="gap:32px;align-items:start">
+      <div>
+        <div class="event" style="display:block">
+          <div class="poster" style="aspect-ratio:16/9;margin-bottom:20px">${esc(ev.kind)}<small>${esc(ev.date)}</small></div>
+        </div>
+        <div class="meta"><span>📅 ${ev.date}</span><span>🕔 ${ev.time}</span><span>📍 ${esc(ev.loc)}</span></div>
+        <div class="row-wrap mb-16"><span class="tag tag-open">${ev.kind}</span><span class="tag tag-verified">Host: ${esc(ev.host)}</span><span class="tag ${spots>0?'tag-open':'tag-closed'}">${spots>0?spots+' spots left':'Full'}</span></div>
+        <h3 style="margin:16px 0 8px">About this event</h3>
+        <p class="muted">${esc(ev.desc)}</p>
+        <h3 style="margin:24px 0 8px">Agenda</h3>
+        <ul style="margin:0;padding-left:20px;line-height:28px">${ev.agenda.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="panel">
+          <h3 style="margin-bottom:8px">Register</h3>
+          <p class="muted" style="margin:0 0 16px">${ev.rsvp} of ${ev.capacity} spots filled.</p>
+          ${U.signedIn?`<form onsubmit="U.rsvp(event,'${ev.slug}')" class="form-grid">
+            <div><label>Your name</label><input class="field" value="${U.signedIn?esc(person(U.role==='admin'?'mahmud-a':U.role==='alumni'?'nusrat-a':'rafi-k').n):''}" required></div>
+            <div><label>Email</label><input type="email" class="field" placeholder="you@example.com" required></div>
+            <div><label>Bringing anyone?</label><select class="field"><option>Just me</option><option>+1 guest</option><option>+2 guests</option></select></div>
+            <label style="font-weight:400"><input type="checkbox" required style="margin-right:6px"> I agree to follow the event guidelines.</label>
+            <button class="btn btn-primary btn-block" type="submit">${spots>0?'Confirm RSVP':'Join waitlist'}</button>
+          </form>`:'<a class="btn btn-accent btn-block" href="#/join">Join USTCverse to register</a>'}
+          <div class="divider"></div>
+          <button class="btn btn-secondary btn-block" onclick="U.downloadIcs('${ev.slug}')">📅 Add to calendar (.ics)</button>
+        </div>
+        <div class="panel mt-16"><h4>Host</h4><div class="mini" style="margin:8px 0 0"><div class="av ${host.role==='student'?'s':''}">${initials(host.n)}</div><div><b>${esc(ev.host)}</b><small>${esc(host.headline)}</small></div></div></div>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+function viewStoriesExpanded(tab){
+  const tabs = [['Spotlights','#/stories/spotlights','spotlights'],['News','#/stories/news','news'],['Newsletter','#/stories/newsletter','newsletter'],['Alumni notes','#/stories/alumni-notes','notes']];
+  let list = U.stories;
+  if(tab==='spotlights') list = U.stories.filter(s=>s.kind==='Spotlight');
+  else if(tab==='news') list = U.stories.filter(s=>s.kind==='News');
+  else if(tab==='newsletter') return viewNewsletter();
+  else if(tab==='notes') return viewAlumniNotes();
+  const lead = tab==='spotlights'?'Alumni spotlights — long-form stories from across batches.':'USTC and Alumni Association news and announcements.';
+  return publicPage(pageHead('Stories',tab==='spotlights'?'Alumni spotlights':'News',lead,`<a href="#/">Home</a> · Stories · ${cap(tab)}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="tabs mb-16">${tabs.map(([l,h,t])=>`<a class="${t===tab?'on':''}" href="${h}">${l}</a>`).join('')}</div>
+    <div class="grid g3">
+      ${list.map(s=>{
+        const a=person(s.author);
+        return `<article class="card"><div class="img ${s.img||''}"><span>${esc(s.kind)}</span></div><div class="body"><span class="eyebrow">${esc(s.kind)}</span><h3><a href="#/stories/${s.slug}">${esc(s.title)}</a></h3><p>${esc(s.excerpt)}</p><div class="mini" style="margin:8px 0 0"><div class="av ${a.role==='student'?'s':''}" style="width:28px;height:28px;font-size:11px">${initials(a.n)}</div><small class="muted">${esc(a.n)} · ${s.date}</small></div><a class="more" href="#/stories/${s.slug}">Read →</a></div></article>`;
+      }).join('')}
+    </div>
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Stories, the newsletter and alumni notes ship after the MVP.</p></p>
+  </div></div>`);
+}
+
+function viewStoryDetail(slug){
+  const s = U.stories.find(x=>x.slug===slug);
+  if(!s) return notFound('Story not found');
+  const a = person(s.author);
+  return publicPage(pageHead('Stories',esc(s.title),'',`<a href="#/">Home</a> · <a href="#/stories">Stories</a> · ${esc(s.title)}`) + `
+  <div class="band white"><div class="wrap">
+    <div class="article">
+      <div class="img ${s.img||''}" style="aspect-ratio:16/7;border-radius:var(--r-md);display:grid;place-items:center;color:#ffffffaa;font-family:var(--f-serif);margin-bottom:20px"><span>${esc(s.kind)}</span></div>
+      <div class="mini" style="margin-bottom:16px"><div class="av ${a.role==='student'?'s':''}">${initials(a.n)}</div><div><b>${esc(a.n)} ${roleTag(a.role)}</b><small>${s.date} · ${esc(s.kind)}</small></div></div>
+      ${s.body.map(para=>`<p>${esc(para)}</p>`).join('')}
+      <div class="divider"></div>
+      <div class="row-wrap"><button class="btn btn-primary btn-sm" onclick="U.toast('Saved to your reading list')">🔖 Save</button><button class="btn btn-secondary btn-sm" onclick="U.toast('Share link copied')">🔗 Share</button></div>
+      <p class="muted mt-16">Have a story to share? <a href="#/about">Contact the team</a> — stories are admin-published.</p>
+    </div>
+  </div></div>`);
+}
+
+function viewNewsletter(){
+  const issues = U.stories.filter(s=>s.kind==='Newsletter');
+  return publicPage(pageHead('Stories','Newsletter','Monthly digest of reunions, referrals and community news. Subscribe by email.',`<a href="#/">Home</a> · Stories · Newsletter`) + `
+  <div class="band white"><div class="wrap">
+    <div class="grid g2" style="gap:32px;align-items:start">
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Subscribe</h3>
+        <p class="muted" style="margin:0 0 16px">One email per month. No marketing, no spam. Unsubscribe in one click.</p>
+        <form class="form-grid" onsubmit="U.toast('Subscribed — check your inbox to confirm');event.preventDefault()">
+          <div><label>Email</label><input type="email" class="field" placeholder="you@example.com" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Archive</h3>
+        <div class="rows">
+          ${issues.map(s=>`<div class="row"><div class="av">N</div><div><h4><a href="#/stories/${s.slug}">${esc(s.title)}</a></h4><small>${s.date} · ${esc(s.excerpt)}</small></div><a class="btn btn-secondary btn-sm" href="#/stories/${s.slug}">Read →</a></div>`).join('')}
+          <div class="row"><div class="av">N</div><div><h4>October 2026 newsletter</h4><small>Verification improvements and a new batch group.</small></div><a class="btn btn-ghost btn-sm" href="#/stories/newsletter">Archived</a></div>
+        </div>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+function viewAlumniNotes(){
+  return publicPage(pageHead('Stories','Alumni notes','Short member updates, grouped by batch and moderated before publishing.',`<a href="#/">Home</a> · Stories · Alumni notes`) + `
+  <div class="band white"><div class="wrap">
+    <div class="banner info mb-16"><b>How notes work</b><p>Post a one-line update — a move, a new job, a milestone. An admin reviews and groups it by batch. Notes are visible to all members.</p></div>
+    ${U.signedIn?`<div class="composer mb-16"><div class="av s">YO</div><div style="flex:1"><textarea placeholder="Share a short note for your batch..." aria-label="Write a note" id="note-input"></textarea><div class="flex" style="gap:8px;margin-top:8px"><button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="U.toast('Note submitted for moderation by batch admin')">Submit note</button></div></div></div>`:'<p class="mb-16"><a class="btn btn-accent" href="#/join">Join to post a note</a></p>'}
+    <div class="grid g2">
+      ${[...new Set(U.notes.map(n=>n.batch))].map(batch=>{
+        const notes = U.notes.filter(n=>n.batch===batch);
+        return `<div class="panel"><h4>Batch ${batch}</h4>${notes.map(n=>{const p=person(n.author);return `<div class="mini" style="margin:12px 0 0"><div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div><div><b>${esc(p.n)} ${roleTag(p.role)}</b><small>${esc(n.text)}</small><small class="muted">${n.when}</small></div></div>`;}).join('')}</div>`;
+      }).join('')}
+    </div>
+  </div></div>`);
+}
+
+function viewMentorship(){
+  const isStudent = U.signedIn && U.role==='student';
+  const isAdmin = U.signedIn && U.role==='admin';
+  const totalCap = U.mentors.reduce((s,m)=>s+m.capacity,0);
+  const totalTaken = U.mentors.reduce((s,m)=>s+m.taken,0);
+  return publicPage(pageHead('Careers','Mentorship programme','Structured matching: alumni list topics and capacity, students send a focused request.',`<a href="#/">Home</a> · Careers · Mentorship`) + `
+  <div class="band white"><div class="wrap">
+    <div class="kpis" style="margin-bottom:24px">
+      <div class="kpi"><b>${U.mentors.length}</b><span>Active mentors</span></div>
+      <div class="kpi"><b>${totalTaken}/${totalCap}</b><span>Slots filled</span></div>
+      <div class="kpi"><b>3</b><span>Cohorts run</span></div>
+      <div class="kpi"><b>92%</b><span>Would mentor again</span></div>
+    </div>
+    <div class="grid g2">
+      ${U.mentors.map(m=>{
+        const p=person(m.u);
+        const left=m.capacity-m.taken;
+        return `<div class="card plain"><div class="body">
+          <div class="flex" style="gap:12px;align-items:center;margin-bottom:8px">
+            <a href="#/app/people/${p.u}" class="av ${p.role==='student'?'s':''}" style="text-decoration:none">${initials(p.n)}</a>
+            <div><b>${esc(p.n)} ${roleTag(p.role)} ${p.verified?verifiedTag():''}</b><br><small class="muted">${m.dept} · ${esc(p.headline)}</small></div>
+          </div>
+          <div class="chips" style="margin-bottom:12px">${m.topics.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+          <div class="flex-between"><small class="muted">${m.taken}/${m.capacity} mentees · ${left} slot${left===1?'':'s'} left</small>${isStudent?(left>0?`<button class="btn btn-primary btn-sm" onclick="U.requestMentor('${p.u}')">Request</button>`:'<span class="tag tag-closed">Full</span>'):`<a class="btn btn-secondary btn-sm" href="#/app/people/${p.u}">View</a>`}</div>
+        </div></div>`;
+      }).join('')}
+    </div>
+    ${!U.signedIn?'<p class="mt-16"><a class="btn btn-accent" href="#/join">Join as a student to request a mentor</a></p>':''}
+    ${U.signedIn && U.role==='alumni'?'<div class="panel mt-16"><h4>Become a mentor</h4><p class="muted" style="margin:6px 0 12px">List your topics and how many students you can take per term. We cap at three to protect your time.</p><a class="btn btn-primary" href="#/give-back/mentor">List your topics →</a></div>':''}
+    ${isAdmin?'<div class="panel tint mt-16"><h4>Admin: cohort stats</h4><p class="muted" style="margin:6px 0 0">Cohort 3: 12 mentors, 24 matched, 4 pending requests. View the full matching report in the admin console.</p></div>':''}
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Mentorship ships after the MVP, once the directory and messaging are stable.</p></p>
+  </div></div>`);
+}
+
+function viewResources(){
+  const cats = [...new Set(U.resources.map(r=>r.cat))];
+  return publicPage(pageHead('Careers','Resource library','CV templates, interview guides and study-abroad walkthroughs from alumni.',`<a href="#/">Home</a> · Careers · Resources`) + `
+  <div class="band white"><div class="wrap">
+    <div class="chips mb-16"><a class="chip on" href="#/careers/resources">All</a>${cats.map(c=>`<a class="chip" href="#/careers/resources">${esc(c)}</a>`).join('')}</div>
+    <div class="rows">
+      ${U.resources.map(r=>{const p=person(r.by);return `<div class="row"><div class="av ${p.role==='student'?'s':''}">${initials(p.n)}</div><div><h4>${esc(r.title)}</h4><small>${esc(r.type)} · ${esc(r.cat)} · ${r.min} · by ${esc(p.n)} ${roleTag(p.role)}</small></div><a class="btn btn-secondary btn-sm" href="#" onclick="U.toast('Resource opens in a new tab (demo)');return false;">Open</a></div>`;}).join('')}
+    </div>
+    <p class="banner info mt-16"><b>Phase 2 feature</b><p>Resources are alumni-contributed and admin-curated. Upload your own from your profile once approved.</p></p>
+  </div></div>`);
+}
+
+function viewGiveBackSub(page){
+  if(page==='volunteer'){
+    return publicPage(pageHead('Give Back','Volunteer opportunities','Low-effort ways to help run USTCverse and the Alumni Association.',`<a href="#/">Home</a> · Give Back · Volunteer`) + `
+    <div class="band white"><div class="wrap">
+      <div class="grid g2">
+        ${U.volunteer.map(v=>`<div class="card plain"><div class="body"><div class="flex-between"><h3>${esc(v.role)}</h3><span class="tag tag-open">${v.open} open</span></div><p class="muted" style="margin:6px 0 8px">${esc(v.desc)}</p><small class="muted">Commitment: ${esc(v.commit)}</small><div class="mt-16">${U.signedIn?'<button class="btn btn-primary btn-sm" onclick="U.toast(\'Volunteer interest sent to the association\')">I\'m interested</button>':'<a class="btn btn-accent btn-sm" href="#/join">Join to volunteer</a>'}</div></div></div>`).join('')}
+      </div>
+    </div></div>`);
+  }
+  if(page==='mentor'){
+    return publicPage(pageHead('Give Back','Become a mentor','List your topics and capacity. Students send a focused request.',`<a href="#/">Home</a> · Give Back · Mentor`) + `
+    <div class="band white"><div class="wrap">
+      <div class="grid g2" style="gap:32px;align-items:start">
+        <div class="panel">
+          <h3 style="margin-bottom:12px">Mentor sign-up</h3>
+          <form class="form-grid" onsubmit="U.toast('Mentor profile submitted — added to the next cohort');event.preventDefault()">
+            <div><label>Topics you can help with</label><input class="field" placeholder="Backend careers, interview prep..." required></div>
+            <div><label>Capacity (students per term, max 3)</label><select class="field"><option>1</option><option>2</option><option>3</option></select></div>
+            <div><label>Preferred department focus</label><select class="field"><option>CSE</option><option>EEE</option><option>BBA</option><option>Any</option></select></div>
+            <div><label>Short bio for students</label><textarea class="field" placeholder="One or two sentences on how you can help."></textarea></div>
+            <button class="btn btn-primary btn-block" type="submit">Submit mentor profile</button>
+          </form>
+        </div>
+        <div>
+          <div class="banner info mb-16"><b>Why mentor?</b><p>A good mentor takes two to three students, not thirty. Every session should be useful — for them and for you.</p></div>
+          <div class="panel"><h4>What students see</h4><p class="muted" style="margin:6px 0 0">Your name, role tag, topics, capacity and how many slots are left. They request through the app with a short, specific question.</p></div>
+          <div class="panel mt-16"><h4>Time commitment</h4><ul style="margin:6px 0 0;padding-left:20px;line-height:28px"><li>One intro session per student (30 min)</li><li>Two follow-ups per term</li><li>Optional: review a CV or project</li></ul></div>
+        </div>
+      </div>
+    </div></div>`);
+  }
+  if(page==='donate'){
+    return publicPage(pageHead('Give Back','Scholarships and fund','Support USTC students through scholarships and emergency aid.',`<a href="#/">Home</a> · Give Back · Donate`) + `
+    <div class="band white"><div class="wrap">
+      <div class="banner info mb-16"><b>Information only at first</b><p>A secure donation flow is Phase 2, pending Alumni Association approval. For now, here is how the fund works and where it goes.</p></div>
+      <div class="grid g3">
+        <div class="card plain"><div class="body"><h3>Scholarships</h3><p class="muted" style="margin:6px 0 12px">Tuition support for students with financial need, nominated by departments.</p><b>Goal 2027:</b><p class="muted" style="margin:4px 0 0">20 scholarships</p></div></div>
+        <div class="card plain"><div class="body"><h3>Emergency aid</h3><p class="muted" style="margin:6px 0 12px">One-time support for students facing sudden hardship.</p><b>Disbursed 2026:</b><p class="muted" style="margin:4px 0 0">14 students</p></div></div>
+        <div class="card plain"><div class="body"><h3>Events fund</h3><p class="muted" style="margin:6px 0 12px">Covers reunion, career talk and showcase costs so events stay free for students.</p><b>Covers:</b><p class="muted" style="margin:4px 0 0">3 events per term</p></div></div>
+      </div>
+      <div class="panel mt-16"><h4>How to give</h4><p class="muted" style="margin:6px 0 0">Until the online flow is live, contact the Alumni Association at <b>alumni@ustc.edu.bd</b> or in person at the USTC campus office. A signed receipt is provided for every gift.</p></div>
+    </div></div>`);
+  }
+  return viewGiveBack();
+}
+</script>
+<script>
+/* ===== Admin console ===== */
+
+function viewAdmin(){
+  if(!U.signedIn || U.role!=='admin'){ U.signIn('admin'); }
+  return appShell('admin', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0">
+      <div class="flex-between"><div><h1 style="font-size:30px;line-height:38px">Admin console</h1><p class="muted" style="margin:4px 0 0">Queues, users, moderation and audit log.</p></div><a class="btn btn-secondary btn-sm" href="#/admin/audit-log">View audit log</a></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>${U.verifications.length}</b><span>Pending verifications</span><span class="delta">Target SLA: under 48 h</span></div>
+      <div class="kpi"><b>${U.flagged.length}</b><span>Flagged items</span><span class="delta">Resolve 90% in 3 days</span></div>
+      <div class="kpi"><b>${U.people.length}</b><span>Members</span><span class="delta">+12 this week</span></div>
+      <div class="kpi"><b>${U.referrals.length}</b><span>Referral vacancies</span><span class="delta">${U.referrals.filter(r=>r.status==='open').length} open</span></div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="flex-between mb-16"><h4>Verification queue</h4><a href="#/admin/verification">Open queue →</a></div>
+        <div class="rows">${U.verifications.slice(0,3).map(v=>`<div class="row"><div class="av ${v.role==='student'?'s':''}">${initials(v.name)}</div><div><h4>${esc(v.name)} ${roleTag(v.role)}</h4><small>Batch ${v.batch} · ${v.dept} · ${v.proof} · ${v.when}</small></div></div>`).join('')}</div>
+      </div>
+      <div class="panel">
+        <div class="flex-between mb-16"><h4>Flagged content</h4><a href="#/admin/moderation">Open queue →</a></div>
+        <div class="rows">${U.flagged.map(f=>`<div class="row"><div class="av">!</div><div><h4>${f.type}</h4><small>${esc(f.reason)} · ${f.when}</small></div></div>`).join('')}</div>
+      </div>
+    </div>
+  `, {rightRail:false});
+}
+
+function viewAdminVerification(){
+  if(!U.signedIn || U.role!=='admin'){ U.signIn('admin'); }
+  return appShell('verification', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Verification queue</h1><p class="muted" style="margin:4px 0 0">Approve, reject or request more info. The user gets an email for each outcome.</p></div>
+    <div class="frame admin" style="background:#fff">
+      <table>
+        <thead><tr><th>Name</th><th>Requested role</th><th>Batch · Dept</th><th>Proof</th><th>Submitted</th><th>Action</th></tr></thead>
+        <tbody>
+          ${U.verifications.map(v=>`<tr><td><b>${esc(v.name)}</b></td><td>${roleTag(v.role)}</td><td>${v.batch} · ${v.dept}</td><td>${v.proof}</td><td>${v.when}</td><td class="row-wrap"><button class="btn btn-primary btn-sm" onclick="U.adminAction('${esc(v.name)}','approved')">Approve</button><button class="btn btn-secondary btn-sm" onclick="U.adminAction('${esc(v.name)}','info')">Request info</button><button class="btn btn-ghost btn-sm" style="color:var(--c-danger)" onclick="U.adminAction('${esc(v.name)}','rejected')">Reject</button></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `, {rightRail:false});
+}
+
+function viewAdminModeration(){
+  if(!U.signedIn || U.role!=='admin'){ U.signIn('admin'); }
+  return appShell('moderation', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Moderation</h1><p class="muted" style="margin:4px 0 0">Flagged posts, comments and user reports. Remove, warn or suspend.</p></div>
+    <div class="tabs mb-16"><a class="on" href="#/admin/moderation">Flagged</a><a href="#/admin/moderation">Reports</a><a href="#/admin/moderation">Users</a></div>
+    <div class="rows">
+      ${U.flagged.map(f=>`<div class="row"><div class="av">!</div><div><h4>${f.type} · ${f.when}</h4><small>${esc(f.reason)}</small></div><div class="row-wrap"><button class="btn btn-secondary btn-sm" onclick="U.adminAction('item','warned')">Warn</button><button class="btn btn-ghost btn-sm" style="color:var(--c-danger)" onclick="U.adminAction('item','removed')">Remove</button></div></div>`).join('')}
+      <div class="row"><div class="av">U</div><div><h4>User report · Yesterday</h4><small>Impersonation claim on a profile</small></div><div class="row-wrap"><button class="btn btn-secondary btn-sm" onclick="U.adminAction('user','suspended')">Suspend</button><button class="btn btn-ghost btn-sm" onclick="U.toast('Dismissed')">Dismiss</button></div></div>
+    </div>
+  `, {rightRail:false});
+}
+
+function viewAdminAudit(){
+  if(!U.signedIn || U.role!=='admin'){ U.signIn('admin'); }
+  const logs = [
+    ['Admin Mahmud','Approved','Rafi K. (Student)','Today 9:12 AM'],
+    ['Admin Mahmud','Rejected','Anon (impersonation)','Yesterday 4:30 PM'],
+    ['Admin Mahmud','Suspended','user_8821','2 days ago'],
+    ['Admin Mahmud','Changed role','Tania M. → Student','3 days ago'],
+    ['Admin Mahmud','Closed vacancy','Data Analyst (ShopUp)','5 days ago']
+  ];
+  return appShell('', `
+    <div class="page-head" style="padding:0 0 16px;background:transparent;border:0"><h1 style="font-size:30px;line-height:38px">Audit log</h1><p class="muted" style="margin:4px 0 0">Every admin action, who did it and when.</p></div>
+    <div class="frame admin" style="background:#fff">
+      <table><thead><tr><th>Admin</th><th>Action</th><th>Target</th><th>When</th></tr></thead>
+      <tbody>${logs.map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `, {rightRail:false});
+}
+
+/* ===== Router ===== */
+
+function route(path){
+  U.route = path || '#/';
+  const r = U.route.replace(/^#\//,'').split('/');
+  const top = r[0] || '';
+  let html;
+  try {
+    if(top==='' ) html = viewHome();
+    else if(top==='about') html = viewAbout();
+    else if(top==='directory') html = viewDirectory();
+    else if(top==='referrals') html = viewReferralsPublic();
+    else if(top==='guidance') html = viewGuidancePublic();
+    else if(top==='events') html = r[1] ? viewEventDetail(r[1]) : viewEvents();
+    else if(top==='stories'){
+      if(r[1]==='spotlights') html = viewStoriesExpanded('spotlights');
+      else if(r[1]==='news') html = viewStoriesExpanded('news');
+      else if(r[1]==='newsletter') html = viewNewsletter();
+      else if(r[1]==='alumni-notes') html = viewAlumniNotes();
+      else if(r[1]) html = viewStoryDetail(r[1]);
+      else html = viewStories();
+    }
+    else if(top==='give-back'){
+      if(r[1]==='volunteer'||r[1]==='mentor'||r[1]==='donate') html = viewGiveBackSub(r[1]);
+      else html = viewGiveBack();
+    }
+    else if(top==='careers'){
+      if(r[1]==='mentorship') html = viewMentorship();
+      else if(r[1]==='resources') html = viewResources();
+      else if(r[1]==='referrals') html = viewReferralsPublic();
+      else if(r[1]==='guidance') html = viewGuidancePublic();
+      else html = viewReferralsPublic();
+    }
+    else if(top==='community'){
+      if(r[1]==='batches'||r[1]==='departments'||r[1]==='regions'||r[1]==='interests') html = viewGroups(r[1]);
+      else if(r[1]==='groups') html = viewGroupDetail(r[2], r[3]);
+      else if(r[1]==='directory') html = viewDirectory();
+      else html = viewDirectory();
+    }
+    else if(top==='join') html = viewJoin();
+    else if(top==='login') html = viewLogin();
+    else if(top==='legal') html = viewLegal(r[1]||'privacy');
+    else if(top==='app'){
+      if(!U.signedIn){ html = viewLogin(); }
+      else if(r[1]==='network') html = viewNetwork();
+      else if(r[1]==='people') html = viewProfile(r[2]);
+      else if(r[1]==='referrals') html = viewAppReferrals();
+      else if(r[1]==='guidance') html = viewAppGuidance();
+      else if(r[1]==='messages') html = viewMessages();
+      else if(r[1]==='notifications') html = viewNotifications();
+      else if(r[1]==='settings') html = viewSettings();
+      else if(r[1]==='search') html = viewSearch();
+      else html = viewFeed();
+    }
+    else if(top==='admin'){
+      if(r[1]==='verification') html = viewAdminVerification();
+      else if(r[1]==='moderation') html = viewAdminModeration();
+      else if(r[1]==='audit-log') html = viewAdminAudit();
+      else html = viewAdmin();
+    }
+    else html = notFound();
+  } catch(e){
+    html = notFound(e.message);
+  }
+  const main = document.getElementById('main');
+  main.innerHTML = html;
+  window.scrollTo(0,0);
+  // rebind mega-menu on each render (header is re-rendered)
+  bindMegaMenu();
+  // update active nav highlighting
+  highlightNav();
+}
+
+function notFound(msg){
+  return publicPage(`<div class="band"><div class="wrap"><div class="empty"><b>Page not found</b><p>${msg?esc(msg):'That route does not exist yet.'}</p><a class="btn btn-primary" href="#/">Back to home</a></div></div></div>`);
+}
+
+function highlightNav(){
+  // visual active state could be added per-route; mega-menu is hover/click based.
+}
+
+/* ===== Mega-menu interactions ===== */
+function bindMegaMenu(){
+  const btns = [].slice.call(document.querySelectorAll('.nav-btn'));
+  function closeAll(){ btns.forEach(b=>{ b.setAttribute('aria-expanded','false'); const m=document.getElementById(b.getAttribute('aria-controls')); if(m) m.classList.remove('open'); }); }
+  btns.forEach(b=>{
+    b.addEventListener('click', e=>{
+      e.preventDefault();
+      const open = b.getAttribute('aria-expanded')==='true';
+      closeAll();
+      if(!open){ b.setAttribute('aria-expanded','true'); const m=document.getElementById(b.getAttribute('aria-controls')); if(m) m.classList.add('open'); }
+    });
+    b.addEventListener('focus', ()=>{
+      // open on focus only if another menu is already open (keyboard flow)
+      if(btns.some(x=>x.getAttribute('aria-expanded')==='true')){ closeAll(); b.setAttribute('aria-expanded','true'); const m=document.getElementById(b.getAttribute('aria-controls')); if(m) m.classList.add('open'); }
+    });
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAll(); });
+  document.addEventListener('click', e=>{ if(!e.target.closest('.site-header')) closeAll(); });
+}
+
+/* ===== Actions / helpers ===== */
+U.signIn = function(role){
+  U.signedIn = true; U.role = role || 'student';
+  U.toast('Signed in as '+cap(role));
+  location.hash = role==='admin' ? '#/admin' : '#/app';
+};
+U.signOut = function(){
+  U.signedIn = false; U.role = null;
+  U.toast('Signed out');
+  location.hash = '#/';
+};
+U.openDrawer = function(){ const d=document.getElementById('drawer'); if(d){ d.classList.add('open'); d.setAttribute('aria-hidden','false'); } };
+U.closeDrawer = function(){ const d=document.getElementById('drawer'); if(d){ d.classList.remove('open'); d.setAttribute('aria-hidden','true'); } };
+U.toast = function(msg){
+  const host = document.getElementById('toast-host');
+  if(!host) return;
+  const t = document.createElement('div'); t.className='toast'; t.textContent = msg;
+  host.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .2s'; setTimeout(()=>t.remove(),220); }, 3200);
+};
+U.joinNext = function(e){
+  e.preventDefault();
+  const form = e.target;
+  const role = form.querySelector('input[name="role"]:checked').value;
+  U.toast('Account submitted for verification. Status: Pending.');
+  // simulate moving to pending then sign in as that role
+  setTimeout(()=>{ U.signedIn=true; U.role=role; U.toast('Admin approved your account (demo).'); location.hash = role==='alumni'?'#/app':'#/app'; }, 600);
+};
+U.publishPost = function(){
+  const ta = document.getElementById('post-input');
+  if(!ta || !ta.value.trim()){ U.toast('Write something first'); return; }
+  const me = U.role==='alumni'?person('nusrat-a'):U.role==='admin'?person('mahmud-a'):person('rafi-k');
+  U.posts.unshift({id:Date.now(), by:me.u, time:'just now', body:ta.value.trim(), topic:'Update'});
+  const list = document.getElementById('feed-list');
+  list.insertAdjacentHTML('afterbegin', renderPost(U.posts[0]));
+  ta.value='';
+  U.toast('Posted. Authors can edit for 15 minutes.');
+};
+U.applyReferral = function(title){
+  U.toast('Application sent for: '+title+' · Status: Applied');
+};
+U.askQuestion = function(){
+  const body = prompt('Your question (topic Career, Higher study, Interview, Abroad, Projects):');
+  if(body && body.trim()){
+    U.questions.unshift({id:Date.now(), topic:'Career', body:body.trim(), by:'rafi-k', answered:false, answers:[], vis:'public'});
+    U.toast('Question posted. Alumni in your department will see it in their answer queue.');
+    route(location.hash);
+  }
+};
+U.answerQuestion = function(id){
+  const q = U.questions.find(x=>x.id===id);
+  const a = prompt('Your alumni answer:');
+  if(a && a.trim() && q){
+    q.answers.push({by:'nusrat-a', body:a.trim(), helpful:false});
+    q.answered = true;
+    U.toast('Answer posted with the Alumni tag.');
+    route(location.hash);
+  }
+};
+U.adminAction = function(name, action){
+  U.toast(name+' '+action+' — email sent to the user, audit log updated.');
+};
+U.rsvp = function(e, slug){
+  e.preventDefault();
+  const ev = U.events.find(x=>x.slug===slug);
+  if(!ev) return;
+  ev.rsvp = Math.min(ev.capacity, ev.rsvp+1);
+  U.toast('RSVP confirmed for '+ev.title+'. A calendar invite is on its way to your email.');
+  route(location.hash);
+};
+U.downloadIcs = function(slug){
+  const ev = U.events.find(x=>x.slug===slug);
+  if(!ev){ U.toast('Event not found'); return; }
+  // Build a minimal RFC 5545 .ics file and trigger a download.
+  const dt = ev.date.replace(/-/g,''); // YYYYMMDD
+  const startH = (ev.time.match(/(\d+):(\d+)/)||[,'17','00']);
+  const sh = String(startH[1]).padStart(2,'0'); const sm = String(startH[2]).padStart(2,'0');
+  const endH = String((parseInt(sh,10)+2)%24).padStart(2,'0');
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//USTCverse//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:'+slug+'@ustcverse',
+    'DTSTAMP:'+stamp,
+    'DTSTART:'+dt+'T'+sh+sm+'00',
+    'DTEND:'+dt+'T'+endH+'00',
+    'SUMMARY:'+ev.title,
+    'DESCRIPTION:'+ev.desc.replace(/\n/g,'\\n'),
+    'LOCATION:'+ev.loc,
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = slug+'.ics'; document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  U.toast('Calendar file downloaded ('+slug+'.ics)');
+};
+U.requestMentor = function(u){
+  const p = person(u);
+  const note = prompt('Send a short, specific request to '+p.n+' (one sentence on what you need):');
+  if(note && note.trim()){
+    U.toast('Mentor request sent to '+p.n+'. They can accept or decline in the app.');
+  }
+};
+
+/* ===== Init ===== */
+window.addEventListener('hashchange', ()=>route(location.hash));
+window.addEventListener('DOMContentLoaded', ()=>{
+  route(location.hash || '#/');
+});
+// If the script loads after DOMContentLoaded (e.g. cached), still route.
+if(document.readyState !== 'loading'){ route(location.hash || '#/'); }
+</script>
+</body>
+</html>
